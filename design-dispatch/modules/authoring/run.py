@@ -135,6 +135,11 @@ def make_geometry(data):
             cursor=end
         if cursor < w['length']-1e-7:
             boxes.append({'id':f"{w['id']}_wall_{len(boxes)}",'kind':'wall','wall':w['id'],'polygon':rect(offset_pt(a,ux,uy,cursor),b,w['thickness']/2),'z0':0,'z1':height})
+    for c in data.get("columns",[]):
+        polygon=[pt(p,"column "+c["id"]) for p in c["polygon"]]
+        polygon_valid(polygon,c["id"])
+        if area(polygon)<0:polygon.reverse()
+        boxes.append(dict(id="column_"+c["id"],kind="column",column=c["id"],wall=None,polygon=polygon,z0=0,z1=height))
     allp=[p for s in spaces for p in s['polygon']]
     bbox=[min(p[0] for p in allp),min(p[1] for p in allp),max(p[0] for p in allp),max(p[1] for p in allp)]
     return {'project':str(data.get('project','Untitled')),'revision':str(data.get('revision','')),'units':'mm',
@@ -157,8 +162,8 @@ def write_dxf(g,path):
     def text(layer,string,p,h=150):
         add((0,'TEXT'),(8,layer),(10,fmt(p[0])),(20,fmt(p[1])),(30,0),(40,fmt(h)),(1,string))
     add((0,'SECTION'),(2,'HEADER'),(9,'$ACADVER'),(1,'AC1009'),(9,'$LUNITS'),(70,2),(9,'$INSUNITS'),(70,4),(0,'ENDSEC'))
-    add((0,'SECTION'),(2,'TABLES'),(0,'TABLE'),(2,'LAYER'),(70,6))
-    for layer,color in [('SPACES',8),('WALLS',7),('OPENINGS',2),('DIMENSIONS',3),('LABELS',5),('FURNITURE',4)]:
+    add((0,'SECTION'),(2,'TABLES'),(0,'TABLE'),(2,'LAYER'),(70,7))
+    for layer,color in [('SPACES',8),('WALLS',7),('OPENINGS',2),('DIMENSIONS',3),('LABELS',5),('FURNITURE',4),('COLUMNS',1)]:
         add((0,'LAYER'),(2,layer),(70,0),(62,color),(6,'CONTINUOUS'))
     add((0,'ENDTAB'),(0,'ENDSEC'),(0,'SECTION'),(2,'ENTITIES'))
     for si,s in enumerate(g['spaces']):
@@ -166,7 +171,7 @@ def write_dxf(g,path):
         cx=sum(p[0] for p in s['polygon'])/len(s['polygon']);cy=sum(p[1] for p in s['polygon'])/len(s['polygon'])
         text('LABELS',f"{s['id']} {s['area_mm2']/1e6:.2f} m2",[g['bbox'][0]+(si%4)*2100,g['bbox'][3]+260+int(si/4)*300])
     for box in g['boxes']:
-        if box['z0'] == 0 and box['z1'] > 1200: poly('WALLS',box['polygon'])
+        if box['z0'] == 0 and box['z1'] > 1200: poly('COLUMNS' if box.get("kind")=="column" else 'WALLS',box['polygon'])
     for f in g.get("fixtures",[]):
         x,y,dx,dy=[f[q] for q in ("x_mm","y_mm","width_mm","depth_mm")]
         poly("FURNITURE",[[x,y],[x+dx,y],[x+dx,y+dy],[x,y+dy]])

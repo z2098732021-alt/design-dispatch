@@ -1,0 +1,126 @@
+{
+  "project": "南庭办公 · 方案试验",
+  "project_id": "court-office",
+  "revision": "R1",
+  "units": "mm",
+  "height": 3300,
+  "shell": [
+    [
+      0,
+      0
+    ],
+    [
+      9600,
+      0
+    ],
+    [
+      9600,
+      6800
+    ],
+    [
+      0,
+      6800
+    ]
+  ],
+  "columns": [
+    {
+      "id": "C1",
+      "polygon": [
+        [
+          4320,
+          2450
+        ],
+        [
+          4720,
+          2450
+        ],
+        [
+          4720,
+          2850
+        ],
+        [
+          4320,
+          2850
+        ]
+      ],
+      "material": "RC"
+    }
+  ],
+  "entrances": [
+    {
+      "id": "MAIN",
+      "a": [
+        6900,
+        0
+      ],
+      "b": [
+        8100,
+        0
+      ]
+    }
+  ],
+  "column_inventory_complete": true,
+  "style": "warm-minimal",
+  "rates": {
+    "oak": 260,
+    "carpet": 135,
+    "paint": 38
+  },
+  "currency": "CNY",
+  "price_basis": "教学演示给定单价，仅比较分区地面和室内墙面，不做采购报价",
+  "brief": {
+    "site": "南面临庭院，主要采光来自北侧。东南入口固定，保留现有结构柱。",
+    "intent": "四人访谈靠近入口或设在安静一侧，五个固定工位优先连续采光。",
+    "north": [
+      0,
+      1
+    ],
+    "daylight": "north",
+    "clearance_mm": 900,
+    "wall_mm": 120,
+    "partition_mm": 100,
+    "door_mm": 1000,
+    "door_height_mm": 2200,
+    "program": [
+      {
+        "id": "MEET",
+        "name": "访谈室",
+        "use": "meeting",
+        "seats": 4,
+        "min_net_m2": 14,
+        "floor": "oak"
+      },
+      {
+        "id": "WORK",
+        "name": "设计工作室",
+        "use": "office",
+        "seats": 5,
+        "min_net_m2": 29,
+        "floor": "carpet"
+      }
+    ],
+    "references": [
+      {
+        "title": "委托方给定的访谈动线示意",
+        "observation": "来访者不应穿越整排工位",
+        "criterion": "visitor_distance"
+      },
+      {
+        "title": "委托方给定的采光草图",
+        "observation": "北侧连续窗面优先给常驻工位",
+        "criterion": "north_frontage"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "CAP",
+      "text": "工作与访谈合计 9 席",
+      "metric": "total_seats",
+      "op": "=",
+      "value": 9,
+      "source": "演示任务书",
+      "locator": "brief.program"
+    }
+  ]
+}

@@ -115,7 +115,7 @@ def main():
                 py=new/exe.relative_to(env)
                 run(py,"-I","-m","pip","--isolated","--no-input","--disable-pip-version-check","install","--only-binary=:all:","--no-compile","--no-cache-dir","--index-url","https://pypi.org/simple","-r",HERE/NAME/"requirements.txt")
             py=new/exe.relative_to(env)
-            run(py,"-B","-X","utf8","-c","import numpy, jsonschema, pypdfium2, shapely, ezdxf, ifcopenshell")
+            run(py,"-B","-X","utf8","-c","import numpy, jsonschema, pypdfium2, shapely, ezdxf, ifcopenshell; from ortools.sat.python import cp_model")
             (new/"receipt.json").write_text(json.dumps(dict(release=stamp,runtime=files(new/("runtime" if win else "venv")))),encoding="utf8")
             new.rename(env)
     def call(*args):return run(exe,"-B","-X","utf8",*args)
@@ -123,7 +123,7 @@ def main():
     provisional=target if target.exists() else HERE/NAME
     call(provisional/"tests/test_studio.py")
     call(provisional/"tests/test_review.py")
-    for test in ("test_dxf.py","test_ifc.py","test_spatial.py","test_pipeline.py"):
+    for test in ("test_dxf.py","test_ifc.py","test_spatial.py","test_layout.py","test_planning.py","test_pipeline.py"):
         call(provisional/"tests"/test)
     with tempfile.TemporaryDirectory(dir=env,prefix="trial-") as tmp:
         proof=json.loads(call(provisional/"scripts/demo.py",Path(tmp)/"example"))

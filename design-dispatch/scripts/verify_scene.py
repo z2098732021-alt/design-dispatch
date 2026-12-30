@@ -71,6 +71,10 @@ def verify(root):
     for box in g['boxes']+g.get('parts',[]):
         for suffix,z in [("_top",box["z1"]),("_bottom",box["z0"])]:
             need({tuple(round(x,3) for x in (u,v,z)) for u,v in box["polygon"]}=={tuple(round(x,3) for x in pt) for pt in verts[box['id']+suffix]},box['id']+" solid")
+    columns={b['column']:b for b in g["boxes"] if b.get("kind")=="column"}
+    need(set(columns)=={c["id"] for c in doc.get("columns",[])},"Column count")
+    for c in doc.get("columns",[]):
+        need({tuple(p) for p in columns[c["id"]]["polygon"]}=={tuple(p) for p in c["polygon"]},"Column moved "+c["id"])
     for w in doc['walls']:
         boxes=[x for x in g['boxes'] if x['wall']==w['id']]
         cut=cuts[w["id"]]
@@ -85,6 +89,12 @@ def verify(root):
     lay=read(root/"interiors/layouts.json");best=next(v for v in lay['variants'] if v['id']==lay['selected_variant_id'])
     need(g.get('fixtures')==best['fixtures'],'furniture revision differs')
     need(best['status']!='blocked','selected layout blocked')
+    if doc.get("layout_solution"):
+        from planning import verify_plan
+        solution=doc["layout_solution"]
+        need(solution["fixtures"]==g["fixtures"],"Proposed layout replaced")
+        fresh=verify_plan(doc,g["fixtures"],solution["clearance_mm"])
+        need(fresh["paths"]==best["paths"],"Entrance path differs from reopened model")
     if best["status"]=="ok":
         need(all(q["path"].get("checked") and q["path"].get("door_sources") and q["path"]["reachable_fraction"]==1 for q in best["space_reviews"]),"incomplete connectivity")
         need(best["metrics"]["placed_seats"]==sum(x["seats"] for x in doc["spaces"]),"seat count")

@@ -10,7 +10,7 @@ def dump(p,obj):p.write_text(json.dumps(obj,ensure_ascii=False),encoding="utf8")
 class TestStudio(unittest.TestCase):
  def setUp(self):
   t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup)
-  self.dir=Path(t.name);self.root=self.dir/"新 空间";self.c=self.root/".workflow";self.f=self.c/"design.json"
+  self.dir=Path(t.name).resolve();self.root=self.dir/"新 空间";self.c=self.root/".workflow";self.f=self.c/"design.json"
   self.e=self.dir/"依据.txt";self.e.write_text("sample",encoding="utf8")
  def flow(self,*args,fail=False):
   r=cmd("workflow",self.f,*args,"--note","模拟记录",fail=fail)

@@ -28,6 +28,7 @@ def make(base,previous,office):
     evidence="依据与定位见建筑检查表" if has_evidence else "仅据输入推演，未核验外部任务书或案例"
     review=any(read(base/k/'report.json')['status']!='ok' for k in ('architecture','studio','interiors','authoring'))
     gate="待复核" if review else "概念方案"
+    route_label="入口至座位可达比例" if v.get("paths") else "从门区可达的空闲网格比例"
     path_text='　'.join(q['name']+" "+(f"{q['path']['reachable_fraction']:.1%}" if q['path'].get('checked') else '未检') for q in v['space_reviews'])
     image="axon.png" if pic.exists() else selected
     def tr(cells):return '<tr>'+''.join('<td>'+esc(str(c))+'</td>' for c in cells)+'</tr>'
@@ -36,7 +37,7 @@ def make(base,previous,office):
 body{{margin:auto;max-width:1120px;background:#f7f6f1;color:#153d37;font:16px/1.75 system-ui,'Microsoft YaHei';padding:4vw}}header{{font-size:13px;letter-spacing:2px;border-bottom:1px solid #879e94;padding-bottom:14px}}h1{{font:600 clamp(42px,7vw,84px)/1.1 Georgia,serif;margin:36px 0 15px}}h2{{margin:42px 0 12px}}img{{display:block;width:100%;max-height:76vh;object-fit:contain;margin:24px auto}}p{{max-width:780px}}.rooms{{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}}span{{display:block;height:30px;margin:10px 0}}small{{display:block;color:#536e66}}table{{width:100%;border-collapse:collapse}}td{{text-align:right;padding:10px 3px;border-bottom:1px solid #b4c5bd}}td:first-child{{text-align:left}}a{{color:#185950}}section{{overflow:auto}}@media print{{h2{{break-after:avoid}}img,tr{{break-inside:avoid}}}}
 </style><header>DESIGN STUDY　 /　{esc(r)}　 /　{gate}</header><h1>{esc(title)}</h1><b>{esc(metric)}</b><p>{esc(change)}</p><p>{evidence}。<a href="../architecture/checks.json">核对依据</a></p>
 <img src="{image}" alt="方案示意"><h2>01　{esc(v['id'])}</h2>
-<p>从门区可达的空闲网格比例　{esc(path_text)}。仅为粗筛，未核验无障碍通行。<br>按墙体轴线计算分区面积。门洞及家具使用范围见平面，通道以当前座椅位置测算。<a href="../interiors/review.html">比较布置方案</a>　<a href="../architecture/design.html">查看空间推敲</a></p>
+<p>{route_label}　{esc(path_text)}。仅为粗筛，未核验无障碍通行。<br>按墙体轴线计算分区面积。门洞及家具使用范围见平面，通道以当前座椅位置测算。<a href="../interiors/review.html">比较布置方案</a>　<a href="../architecture/design.html">查看空间推敲</a></p>
 {('<img src="'+selected+'" alt="平面">') if pic.exists() else ''}
 <h2>02　{esc(style["name"])}</h2><p>{esc(style['focus'])} {esc(style['light'])}</p><div class="rooms">{legend}</div>
 <h2>03　饰面估算　{esc(total)}</h2><section><table>{tr(['项目','数量 ㎡','单价','小计'])}{''.join(tr([x['label'],fnum(x['m2']),fnum(x['rate']),fnum(x['cost'])]) for x in rows)}</table></section>
@@ -87,7 +88,7 @@ body{{margin:auto;max-width:1120px;background:#f7f6f1;color:#153d37;font:16px/1.
     slide('家具与通行')
     text(v['id'],40,74,850,60,30,ink,True);mapplan(46,155,590,307)
     text(aisle,671,171,250,70,20,ink,True)
-    text(('空闲网格最低可达率 '+format(min(q["path"].get("reachable_fraction",0) for q in v["space_reviews"]),".0%")+'。' if all(q["path"].get("checked") for q in v["space_reviews"]) else '网格通行待查。')+'座椅按使用位置示意，门扇开启方向须现场确认。' ,671,252,233,155,16,faint)
+    text(((route_label+' ')+format(min(q["path"].get("reachable_fraction",0) for q in v["space_reviews"]),".0%")+'。' if all(q["path"].get("checked") for q in v["space_reviews"]) else '网格通行待查。')+'座椅按使用位置示意，门扇开启方向须现场确认。' ,671,252,233,155,16,faint)
     text("深绿为座椅，浅色为桌面。墙线断口表示门洞。",40,472,870,33,13,faint)
     for first in range(0,len(rooms),4):
         slide("材料选择");text(style["name"],40,74,820,53,32,ink,True)

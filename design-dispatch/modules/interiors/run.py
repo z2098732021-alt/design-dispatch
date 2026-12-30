@@ -259,6 +259,12 @@ def svg(data, variant):
         for z in opening_zones(data,s):
             zx,zy,zw,zh=z["rect"]
             lines.append(f'<rect class="door" x="{xx(zx):.0f}" y="{yy(zy+zh):.0f}" width="{zw:.0f}" height="{zh:.0f}"/>')
+    for c in data.get("columns",[]):
+        pts=" ".join(f"{xx(x):.0f},{yy(y):.0f}" for x,y in c["polygon"])
+        lines.append(f'<polygon points="{pts}" fill="#243344"/>')
+    for points in variant.get("paths",{}).values():
+        pts=" ".join(f"{xx(x):.0f},{yy(y):.0f}" for x,y in points)
+        lines.append(f'<polyline points="{pts}" fill="none" stroke="#be522c" stroke-width="22" opacity=".72"/>')
     for f in variant["fixtures"]:
         x,y,w,h=r(f)
         cls="chair" if "chair" in f["kind"] else "desk"
@@ -279,9 +285,27 @@ def main():
     if data.get("units")!="mm" or not data.get("spaces"):
         raise ValueError("requires units=mm and nonempty spaces")
     out.mkdir(parents=True,exist_ok=False)
-    variants=[evaluate(data,"方案 A · 北向连续工位",{"meeting":"compact","office":"north_row"}),
+    variants=[] if data.get("layout_solution") else [evaluate(data,"方案 A · 北向连续工位",{"meeting":"compact","office":"north_row"}),
               evaluate(data,"方案 B · 两侧工位",{"meeting":"compact","office":"side_banks"})]
-    best=max(variants,key=lambda v:(v["status"]!="blocked",v["score"],v["id"]))
+    if data.get("layout_solution"):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"scripts"))
+        from planning import verify_plan
+        solution=data["layout_solution"]
+        items=solution["fixtures"]
+        proof=verify_plan(data,items,solution["clearance_mm"])
+        reviews=[]
+        for room in data["spaces"]:
+            checks=proof["local"][room["id"]]
+            reviews.append(dict(space_id=room["id"],name=room["name"],placed_seats=room["seats"],
+                                requested_seats=room["seats"],strategy=solution["method"],central_aisle_mm=None,
+                                path=dict(checked=True,door_sources=len(checks["door_ids"]),reachable_fraction=1,
+                                          basis="entrance_to_seat",width_mm=solution["clearance_mm"]),issues=[]))
+        seats=sum(r["seats"] for r in data["spaces"])
+        best=dict(id="逐席通路复验 · "+solution["method"],score=100,status="ok",fixtures=items,issues=[],space_reviews=reviews,
+                  paths=proof["paths"],metrics=dict(fixture_count=len(items),placed_seats=seats,requested_seats=seats,error_count=0,review_count=0))
+        variants=[best]
+    else:
+        best=max(variants,key=lambda v:(v["status"]!="blocked",v["score"],v["id"]))
     content={"project":data.get("project"),"revision":data.get("revision"),"units":"mm",
              "coordinate_system":"plan X right, Y up; furniture x/y is lower-left footprint corner",
              "selected_variant_id":best["id"],"variants":variants,
@@ -299,6 +323,8 @@ def main():
         rows="".join(f'<li>{html.escape(q["message"])} · {html.escape(q.get("fixture_id",q["space_id"]))}</li>' for q in v["issues"])
         cards.append(f'<section><h2>{html.escape(v["id"])} · {v["score"]}/100 · {v["status"]}</h2><img src="variant-{i}.svg" alt="{html.escape(v["id"])}平面图"><p>座位 {v["metrics"]["placed_seats"]}/{v["metrics"]["requested_seats"]} · 错误 {v["metrics"]["error_count"]} · 待复核 {v["metrics"]["review_count"]}</p><ul>{rows or "<li>未发现本模块规则问题</li>"}</ul></section>')
     page=f'''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(str(data.get("project","室内布置")))} · {html.escape(str(data.get("revision","")))}</title><style>body{{font:16px/1.6 system-ui,"Microsoft YaHei";background:#e9eceb;color:#253744;margin:0;padding:2rem}}main{{max-width:1350px;margin:auto}}section{{background:white;border-radius:16px;padding:1.4rem;margin:1.5rem 0;box-shadow:0 5px 20px #18303b18}}img{{width:100%;border:1px solid #ddd}}h1{{margin-bottom:0}}small{{color:#596b74}}ul{{margin-bottom:0}}</style><main><h1>{html.escape(str(data.get("project","室内布置")))} · {html.escape(str(data.get("revision","")))}</h1><small>平面概念布置比选 · 坐标、尺寸、问题明细见 <a href="layouts.json">layouts.json</a> · 每格 100 mm，家具外扩 450 mm，未模拟墙边净距或轮椅回转 · 门洞绿色区为两侧的方形扫掠包络，深度至少 900 mm</small>{''.join(cards)}</main></html>'''
+    if data.get("layout_solution"):
+        page=page.replace("每格 100 mm，家具外扩 450 mm，未模拟墙边净距或轮椅回转",f"橙色为入口到座椅接近点的路径，按 {solution['clearance_mm']} mm 复验，未模拟轮椅回转")
     (out/"review.html").write_text(page,encoding="utf-8")
     artifacts.append("review.html")
     report={"revision":data.get("revision"),"status":best["status"],"artifacts":artifacts,

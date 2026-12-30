@@ -216,9 +216,13 @@ def build(a):
     validate(doc)
     normalized=normalize(doc)
     need(len(normalized["levels"])==1 and not doc.get("holes") and not any(x.get("holes") for x in doc["spaces"])
-         and not doc.get("columns") and not doc.get("unresolved"),"此出图路线无法安全表达跨层、孔洞、柱或未解决的底图项。请使用 exchange.py")
+         and (not doc.get("columns") or doc.get("layout_solution")) and not doc.get("unresolved"),"此出图路线无法安全表达跨层、孔洞、未解布局的柱或未解决的底图项。请使用 exchange.py")
     need(all(x.get("basis",doc.get("area_basis","axis"))=="axis" for x in doc["spaces"]),
          "当前出图路线需核实墙轴边界。墙内或分区输入请先使用 exchange.py")
+    if doc.get("layout_solution"):
+        from planning import verify_plan
+        solution=doc["layout_solution"]
+        verify_plan(doc,solution["fixtures"],solution["clearance_mm"])
     for room in doc["spaces"]:
         need(
             room.get("use")
