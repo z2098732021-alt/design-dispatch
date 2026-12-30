@@ -9,6 +9,8 @@ M = HERE.parent / "modules"
 sys.path.insert(0, str(HERE))
 from verify_scene import read, sha, verify, need, validate
 from review_policy import locate, binding, guard
+from spatial import fixed_index, normalize, measure, check_fixed
+from exchange import bridge
 
 sys.path.insert(0, str(M / "release"))
 from run import make
@@ -59,6 +61,7 @@ def certified(root):
 def move(doc, wall_id, mm):
     need(mm != 0, "zero shift")
     areas, cuts = validate(doc)
+    locked = fixed_index(doc)
     wall = next(w for w in doc["walls"] if w["id"] == wall_id)
     cut = cuts[wall_id]
     need(
@@ -76,6 +79,7 @@ def move(doc, wall_id, mm):
             if p in endpoints:
                 p[axis] += mm
     after, _ = validate(doc)
+    need(fixed_index(doc)==locked,"Move would alter locked elements")
     need(abs(sum(areas.values()) - sum(after.values())) < 0.0001, "exterior changed")
     doc["revision"] = "R" + str(int(doc["revision"][1:]) + 1)
     return doc
@@ -141,7 +145,7 @@ def state_check(f, doc):
             if i["sha256"] in preview and Path(i["path"]).suffix.lower() == ".json"
         ]
         need(
-            any(read(p) == doc for p in sources), "正式生产须使用已审阅并复验的设计输入"
+            any(normalize(read(p)) == normalize(doc) for p in sources), "正式生产须使用已审阅并复验的设计输入"
         )
     return bound
 
@@ -201,6 +205,7 @@ def build(a):
         doc = move(doc, a.move[0], int(a.move[1]))
     if old and not a.repair:
         older = read(old / "input.json")
+        check_fixed(older,doc)
         need(
             doc.get("project_id") == older.get("project_id")
             and doc["project"] == older["project"]
@@ -209,6 +214,11 @@ def build(a):
         )
     need(initial == state_check(a.state, doc), "生产准备期间状态变化")
     validate(doc)
+    normalized=normalize(doc)
+    need(len(normalized["levels"])==1 and not doc.get("holes") and not any(x.get("holes") for x in doc["spaces"])
+         and not doc.get("columns") and not doc.get("unresolved"),"此出图路线无法安全表达跨层、孔洞、柱或未解决的底图项。请使用 exchange.py")
+    need(all(x.get("basis",doc.get("area_basis","axis"))=="axis" for x in doc["spaces"]),
+         "当前出图路线需核实墙轴边界。墙内或分区输入请先使用 exchange.py")
     for room in doc["spaces"]:
         need(
             room.get("use")
@@ -300,6 +310,13 @@ def build(a):
                 ],
                 timeout=1200,
             )
+        package=root/"exchange"
+        package.mkdir()
+        normalized=normalize(doc)
+        save(package/"project.json",normalized)
+        save(package/"fixed.json",fixed_index(normalized))
+        save(package/"areas.json",measure(normalized))
+        bridge(normalized,package)
         make(root, old if not a.repair else None, a.office)
         qa = verify(root)
         save(root / "qa.json", qa)
@@ -337,6 +354,7 @@ def pack(root, dest, state=None):
     )
     allowed = {
         "release": {".html", ".png", ".pptx", ".blend"},
+        "exchange": {".ifc",".dxf",".json"},
         "authoring": {".obj", ".mtl", ".dwg", ".dxf", ".skp"},
         "studio": {".csv"},
         "architecture": {".html"},

@@ -46,6 +46,18 @@ def verify(root):
         for item in report["artifacts"]:
             x=(f/item).resolve()
             need(x.is_relative_to(f) and x.is_file() and x.stat().st_size>0,"missing "+item)
+    if (root/"exchange").is_dir():
+        from exchange import verify_directory
+        from spatial import normalize
+        exchange=root/"exchange"
+        need(read(exchange/"project.json")==normalize(doc),"Exchanged source differs")
+        verify_directory(exchange)
+        measured=read(exchange/"areas.json")
+        for key,value in measured["rooms"].items():
+            need(value["axis_m2"] is not None and abs(areas[key]-value["axis_m2"])<.0001,key+" independent area mismatch")
+        for check in measured["checks"]:
+            if check["status"]!="met":issues.append({"area_requirement":check})
+        notes.extend({"measurement":n} for n in measured["unresolved"])
     ar=read(root/'architecture/report.json')['metrics']
     need(abs(ar["area_m2"]-sum(areas.values()))<0.01,"architecture area")
     cad=root/"authoring";g=read(cad/'geometry.json')

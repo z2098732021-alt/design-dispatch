@@ -233,6 +233,11 @@ def run(source, out):
             metric_values[f"area_per_seat_m2:{s['id']}"]=s["area_per_seat_m2"]
     for o in openings:
         metric_values[f"opening_width_mm:{o['id']}"]=o["width"]
+    area_checks={}
+    if any("_area_m2:" in str(r.get("metric","")) for r in data.get("requirements",[]) if isinstance(r,dict)):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"scripts"))
+        from spatial import measure
+        area_checks={(r["id"],r["metric"]):r for r in measure(data)["checks"]}
     for i, req in enumerate(data.get("requirements", []),1):
         if not isinstance(req,dict) or not isinstance(req.get("text"),str) or not req["text"].strip():
             raise ValueError(f"requirement {i}: text is required")
@@ -240,7 +245,11 @@ def run(source, out):
         metric=req.get("metric")
         op=req.get("op")
         value=req.get("value")
-        if metric is None:
+        measured=area_checks.get((req.get("id"),metric))
+        if measured:
+            status=measured["status"]
+            actual=measured["actual"]
+        elif metric is None:
             status="unquantified"
             actual=None
         elif metric not in metric_values or op not in ("<=",">=","="):

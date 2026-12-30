@@ -11,7 +11,7 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 ## 快速使用
 
-从 [Releases](https://github.com/z2098732021-alt/design-dispatch/releases/latest) 下载一个发行包。Windows x64 推荐 Win64-Offline，内含隔离 Python 和依赖。Lite 或本仓库源码需要 Python 3.11+，首次安装需要联网获取二进制依赖。请用 SHA256SUMS.txt 核对下载文件。
+从 [Releases](https://github.com/z2098732021-alt/design-dispatch/releases/latest) 下载一个发行包。需要断网首次安装时，按[离线介质制作说明](design-dispatch/references/exchange.md)在联网准备机从 Lite 制作 Win64-Offline，内含隔离 Python 和依赖。Lite 或本仓库源码需要 Python 3.11+，首次安装需要联网获取二进制依赖。请用 SHA256SUMS.txt 核对下载文件。
 
 在能运行本地命令的 Agent 中打开解压后的目录，发送以下指令。
 
@@ -24,6 +24,10 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 [中文安装说明](先读我.txt) · [项目调度](design-dispatch/references/run.md) · [联动生产命令](design-dispatch/references/pipeline.md) · [集成取舍](design-dispatch/references/integrations.md) · [验收范围](design-dispatch/references/validation.md)
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
+
+## 4.2 项目几何与交换
+
+[测量与交换命令](design-dispatch/references/exchange.md) 可以读入 DXF 外壳、柱和入口，从通用设计表建立生产数据，独立复算分区、墙内和扣柱面积。新项目以毫米为单位，楼层和构件具有稳定编号。IFC4 和可编辑 DXF 输出后均重开，对照几何实体、洞口、材料和构件映射。
 
 ## 4.1 审阅和协作
 

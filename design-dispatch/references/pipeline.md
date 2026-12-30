@@ -25,7 +25,7 @@ Invoke-DesignStep 'workflow.py' @($file,'batch','--slots','2','--note','按任�
 
 ## 构造本轮唯一输入
 
-复制技能目录 assets/studio32.json 到新项目的设计目录，按实测替换全部字段，清除样例单价、任务要求和地域清单库。禁止把合成数据补到真实底图。通用 audit 的 design_spec 和这里的生成输入用途不同，不能直接互换。
+复制技能目录 assets/studio32.json 到新项目的设计目录，按实测替换全部字段，清除样例单价、任务要求和地域清单库。禁止把合成数据补到真实底图。通用 design_spec 先按[项目数据与交换](exchange.md)补齐门洞基点及用途等信息，再用 prepare 转成项目数据。
 
 - project、project_id 标识项目，revision 从 R1 递增，units 固定 mm，height 为统一墙高。采用非负平面坐标，X 向右、Y 向上、Z 向上，现场原点及换算先单独记录。房间、墙、洞口 ID 全局唯一。
 - spaces 填 id、name、use、seats、floor 和 polygon。单环顶点按相邻顺序排列，不重复首点。office 或 meeting，使用明确席位数。会谈桌最多放四席。湿区填 wet。墙轴面积不扣墙厚、柱和饰面。
