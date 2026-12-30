@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homework.local/schemas/design_spec.schema.json",
+  "title": "Environmental Design Single Source of Truth (design_spec.json)",
+  "description": "空间主创冻结的唯一几何与设计真相。三维建模师、CAD施工图师、造价计价师与展板汇报师必须严格以此文件为准，禁止各自篡改尺寸与材质。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "project",
+    "units",
+    "constraints",
+    "concept",
+    "spaces",
+    "walls",
+    "openings",
+    "materials",
+    "constructions",
+    "deliverableScope"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "project": {
+      "type": "object",
+      "required": ["projectId", "title", "courseName", "projectType", "baseDrawingPath"],
+      "properties": {
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "courseName": { "type": "string" },
+        "projectType": {
+          "type": "string",
+          "enum": ["residential", "commercial", "office", "exhibition", "landscape", "campus", "other"]
+        },
+        "baseDrawingPath": {
+          "type": ["string", "null"],
+          "description": "原始户型/场地 DWG 的只读绝对路径；无底图时为 null。"
+        },
+        "totalAreaSqm": { "type": "number", "minimum": 0 },
+        "ceilingHeightMm": { "type": "number", "minimum": 1800 }
+      }
+    },
+    "units": {
+      "type": "string",
+      "const": "mm",
+      "description": "所有几何坐标、长宽高、标高强制使用毫米（mm）。"
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["leavePersonalFieldsBlank", "forbidAiFakeModel", "strictDrawingWhitelist"],
+      "properties": {
+        "leavePersonalFieldsBlank": {
+          "type": "boolean",
+          "description": "按任务书决定是否留空个人信息栏。"
+        },
+        "forbidAiFakeModel": {
+          "type": "boolean",
+          "default": true,
+          "description": "AI 图不得替代真实 SKP/CAD 建模与几何视图。"
+        },
+        "strictDrawingWhitelist": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "若任务书限定图纸种类（如八类图），仅允许绘制列表内的图纸，严禁擅自加画。"
+        },
+        "preserveOriginalBoundary": {
+          "type": "boolean",
+          "default": true
+        },
+        "customRules": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "concept": {
+      "type": "object",
+      "required": ["theme", "style", "narrative", "palette", "zoningStrategy", "circulation"],
+      "properties": {
+        "theme": { "type": "string" },
+        "style": { "type": "string" },
+        "narrative": { "type": "string" },
+        "palette": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["name", "hex", "role"],
+            "properties": {
+              "name": { "type": "string" },
+              "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "role": { "type": "string" }
+            }
+          }
+        },
+        "zoningStrategy": { "type": "string" },
+        "circulation": { "type": "string" },
+        "lightingStrategy": { "type": "string" }
+      }
+    },
+    "spaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "zone", "polygonMm", "areaSqm", "floorLevelMm", "ceilingHeightMm", "finishes"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "zone": { "type": "string" },
+          "polygonMm": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            }
+          },
+          "areaSqm": { "type": "number", "minimum": 0 },
+          "perimeterM": { "type": "number", "minimum": 0 },
+          "floorLevelMm": { "type": "number" },
+          "ceilingHeightMm": { "type": "number", "minimum": 1800 },
+          "finishes": {
+            "type": "object",
+            "required": ["floorMaterialCode", "wallMaterialCode", "ceilingMaterialCode"],
+            "properties": {
+              "floorMaterialCode": { "type": "string" },
+              "wallMaterialCode": { "type": "string" },
+              "ceilingMaterialCode": { "type": "string" },
+              "skirtingMaterialCode": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "layer", "startMm", "endMm", "thicknessMm", "heightMm", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "layer": { "type": "string" },
+          "startMm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "endMm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "thicknessMm": { "type": "number", "minimum": 20 },
+          "heightMm": { "type": "number", "minimum": 100 },
+          "zMm": { "type": "number", "default": 0 },
+          "status": { "type": "string", "enum": ["existing", "demolish", "new"] },
+          "constructionCode": { "type": "string" }
+        }
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "wallId", "originMm", "widthMm", "heightMm", "sillHeightMm"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string", "enum": ["door", "window", "portal"] },
+          "wallId": { "type": "string" },
+          "originMm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+          "widthMm": { "type": "number", "minimum": 300 },
+          "heightMm": { "type": "number", "minimum": 300 },
+          "sillHeightMm": { "type": "number", "minimum": 0 },
+          "spec": { "type": "string" }
+        }
+      }
+    },
+    "furniture": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "spaceId", "layer", "originMm", "sizeMm"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "spaceId": { "type": "string" },
+          "layer": { "type": "string" },
+          "originMm": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "sizeMm": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "rotationDeg": { "type": "number", "default": 0 },
+          "materialCode": { "type": "string" },
+          "isCustomMillwork": { "type": "boolean", "default": false }
+        }
+      }
+    },
+    "materials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "name", "category", "spec", "unit"],
+        "properties": {
+          "code": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string", "enum": ["floor", "wall", "ceiling", "millwork", "metal", "glass", "lighting", "soft", "other"] },
+          "spec": { "type": "string" },
+          "colorHex": { "type": "string" },
+          "unit": { "type": "string" },
+          "estimatedUnitPriceCny": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "constructions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "part", "name", "layers", "unit"],
+        "properties": {
+          "code": { "type": "string" },
+          "part": { "type": "string", "enum": ["floor", "wall", "ceiling", "partition", "waterproof", "detail"] },
+          "name": { "type": "string" },
+          "layers": { "type": "array", "items": { "type": "string" } },
+          "unit": { "type": "string" }
+        }
+      }
+    },
+    "deliverableScope": {
+      "type": "object",
+      "required": ["needResearch", "need3dModel", "needCad", "needCost", "needPptx", "needBoardPdf"],
+      "properties": {
+        "needResearch": { "type": "boolean" },
+        "need3dModel": { "type": "boolean" },
+        "needCad": { "type": "boolean" },
+        "needCost": { "type": "boolean" },
+        "needPptx": { "type": "boolean" },
+        "needBoardPdf": { "type": "boolean" },
+        "boardFormat": { "type": "string", "enum": ["A2_portrait", "A2_landscape", "A3_landscape", "A1_portrait", "none"] },
+        "boardCount": { "type": "integer", "minimum": 0 },
+        "pptMinSlides": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

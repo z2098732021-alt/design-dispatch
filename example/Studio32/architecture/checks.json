@@ -1,0 +1,77 @@
+{
+  "revision": "R2",
+  "checks": [
+    {
+      "id": "space:A:area",
+      "status": "measured",
+      "actual": 13.6,
+      "unit": "m2",
+      "basis": "input polygon shoelace"
+    },
+    {
+      "id": "space:B:area",
+      "status": "measured",
+      "actual": 18.4,
+      "unit": "m2",
+      "basis": "input polygon shoelace"
+    },
+    {
+      "id": "total:volume",
+      "status": "measured",
+      "actual": 96.0,
+      "unit": "m3",
+      "basis": "sum of input space floor areas x input height; gross concept envelope"
+    },
+    {
+      "id": "total:seats",
+      "status": "input",
+      "actual": 8,
+      "unit": "seats",
+      "basis": "input seats; no ergonomic validation"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "B1",
+      "text": "满足八个座位",
+      "metric": "total_seats",
+      "op": "=",
+      "target": 8,
+      "actual": 8,
+      "status": "met",
+      "basis": "unverified_input",
+      "source": null,
+      "locator": null
+    },
+    {
+      "id": "A1",
+      "text": "会谈区轴线面积至少 12 ㎡",
+      "metric": "space_area_m2:A",
+      "op": ">=",
+      "target": 12,
+      "actual": 13.6,
+      "status": "met",
+      "basis": "unverified_input",
+      "source": null,
+      "locator": null
+    }
+  ],
+  "issues": [
+    {
+      "severity": "info",
+      "code": "requirement_no_locator",
+      "text": "B1: no document source and locator supplied"
+    },
+    {
+      "severity": "info",
+      "code": "requirement_no_locator",
+      "text": "A1: no document source and locator supplied"
+    },
+    {
+      "severity": "info",
+      "code": "no_external_evidence",
+      "text": "No task brief, verified case record or calibrated reference image was supplied."
+    }
+  ],
+  "evidence": []
+}

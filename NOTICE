@@ -1,0 +1,12 @@
+Design Dispatch
+Copyright z2098732021-alt and Design Dispatch contributors
+
+Original Design Dispatch code and documentation are licensed under the
+Apache License, Version 2.0. Third-party materials retain their licenses.
+
+This distribution includes three scripts from Architecture Agent Skills
+by 478201622, Copyright (c) 2026 478201622, distributed under the MIT License.
+See design-dispatch/modules/architecture/vendor/LICENSE and UPSTREAM.md.
+
+The Windows offline edition also redistributes CPython and dependency wheels.
+See THIRD_PARTY.txt, runtime/LICENSE.txt and the notices inside the wheels.

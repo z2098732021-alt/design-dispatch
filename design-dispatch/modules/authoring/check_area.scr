@@ -1,0 +1,2 @@
+(progn (setq ss (ssget "_X" '((0 . "POLYLINE,LWPOLYLINE")(8 . "SPACES"))) i 0)(while (< i (sslength ss))(command "_.AREA" "_O" (ssname ss i))(princ (strcat "DD_AREA=" (rtos (getvar "AREA") 2 4) "!"))(setq i (1+ i)))(princ "DD_READ_END")(princ))
+_.QUIT

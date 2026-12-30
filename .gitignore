@@ -1,0 +1,11 @@
+/Studio/
+/.design-dispatch/
+/.agents/
+/.claude/
+/.gemini/
+__pycache__/
+*.pyc
+.env
+.env.*
+LOCAL.md
+detected.json

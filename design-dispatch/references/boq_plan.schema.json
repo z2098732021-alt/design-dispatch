@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://homework.local/schemas/boq_plan.schema.json",
+  "title": "THS Cost Estimation Plan & Reconciliation Contract (boq_plan.json)",
+  "description": "斯维尔清单计价 2016 录入前后的结构化契约：包含工程概况、分部分项清单、套用定额、工程量计算式、措施/费率调整及录入后账实反查结果。",
+  "type": "object",
+  "required": ["schemaVersion", "projectName", "regionStandard", "sourceFiles", "sections", "reconciliation"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "projectName": { "type": "string" },
+    "thsProjectPath": { "type": ["string", "null"] },
+    "backupPath": { "type": ["string", "null"] },
+    "regionStandard": {
+      "type": "string",
+      "description": "项目所在地、计价依据、适用版本及计价软件，按实际要求填写"
+    },
+    "sourceFiles": {
+      "type": "object",
+      "properties": {
+        "designSpec": { "type": "string" },
+        "cadInventoryCsv": { "type": ["string", "null"] },
+        "suInventoryCsv": { "type": ["string", "null"] }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sectionName", "bills"],
+        "properties": {
+          "sectionName": { "type": "string" },
+          "bills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["billCode", "billName", "unit", "quantity", "formula", "features", "quotas"],
+              "properties": {
+                "billCode": { "type": "string" },
+                "billName": { "type": "string" },
+                "unit": { "type": "string" },
+                "quantity": { "type": "number", "minimum": 0 },
+                "formula": { "type": "string", "description": "可追溯到 design_spec 或 CAD/SU 面积周长的算量计算式" },
+                "features": { "type": "string", "description": "完整项目特征描述（部位、做法、材质、规格）" },
+                "spaceRefs": { "type": "array", "items": { "type": "string" } },
+                "quotas": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["quotaCode", "quotaName", "quantity"],
+                    "properties": {
+                      "quotaCode": { "type": "string" },
+                      "quotaName": { "type": "string" },
+                      "quantity": { "type": "number", "minimum": 0 },
+                      "multiplier": { "type": "number", "default": 1.0 },
+                      "conversionNote": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "measuresAndFees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page", "itemName", "value"],
+        "properties": {
+          "page": { "type": "string" },
+          "itemName": { "type": "string" },
+          "value": { "type": ["number", "string"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": ["status", "plannedBillCount", "actualBillCount", "missingQuotaCount", "totalCostCny"],
+      "properties": {
+        "status": { "type": "string", "enum": ["planned", "entered", "verified", "mismatch"] },
+        "plannedBillCount": { "type": "integer", "minimum": 0 },
+        "actualBillCount": { "type": "integer", "minimum": 0 },
+        "missingQuotaCount": { "type": "integer", "minimum": 0 },
+        "totalCostCny": { "type": "number", "minimum": 0 },
+        "unitCostPerSqmCny": { "type": "number", "minimum": 0 },
+        "checkedAt": { "type": ["string", "null"] },
+        "discrepancies": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

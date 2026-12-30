@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8800 4800" role="img" aria-label="方案 A · 北向连续工位 平面布置图">
+<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#243344}.room{fill:#f6f2e9;stroke:#344657;stroke-width:28}.desk{fill:#c5a77f;stroke:#806b55;stroke-width:14}.chair{fill:#8da9b4;stroke:#456071;stroke-width:12}.door{fill:#4faf84;fill-opacity:.26;stroke:#298461;stroke-width:12;stroke-dasharray:65 35}.label{font-size:165px;font-weight:bold}.item{font-size:110px}.small{font-size:100px}</style>
+<polygon class="room" points="400,4400 3800,4400 3800,400 400,400"/>
+<text class="label" x="560" y="650">会谈区</text>
+<rect class="door" x="2900" y="3000" width="900" height="900"/>
+<polygon class="room" points="3800,4400 8400,4400 8400,400 3800,400"/>
+<text class="label" x="3960" y="650">工作区</text>
+<rect class="door" x="6500" y="3400" width="1000" height="1000"/>
+<rect class="door" x="3800" y="3000" width="900" height="900"/>
+<g><title>A-meeting_table-1 meeting_table 1200×700 mm</title><rect class="desk" x="1500" y="2050" width="1200" height="700"/><text class="item" x="2100" y="2435" text-anchor="middle">1</text></g>
+<g><title>A-meeting_chair-1 meeting_chair 480×480 mm</title><rect class="chair" x="1860" y="1470" width="480" height="480"/><text class="item" x="2100" y="1745" text-anchor="middle">1</text></g>
+<g><title>A-meeting_chair-2 meeting_chair 480×480 mm</title><rect class="chair" x="1860" y="2850" width="480" height="480"/><text class="item" x="2100" y="3125" text-anchor="middle">2</text></g>
+<g><title>A-meeting_chair-3 meeting_chair 480×480 mm</title><rect class="chair" x="920" y="2160" width="480" height="480"/><text class="item" x="1160" y="2435" text-anchor="middle">3</text></g>
+<g><title>A-meeting_chair-4 meeting_chair 480×480 mm</title><rect class="chair" x="2800" y="2160" width="480" height="480"/><text class="item" x="3040" y="2435" text-anchor="middle">4</text></g>
+<g><title>B-work_desk-1 work_desk 1000×600 mm</title><rect class="desk" x="3920" y="660" width="1000" height="600"/><text class="item" x="4420" y="995" text-anchor="middle">1</text></g>
+<g><title>B-task_chair-1 task_chair 580×580 mm</title><rect class="chair" x="4130" y="1380" width="580" height="580"/><text class="item" x="4420" y="1705" text-anchor="middle">1</text></g>
+<g><title>B-work_desk-2 work_desk 1000×600 mm</title><rect class="desk" x="5040" y="660" width="1000" height="600"/><text class="item" x="5540" y="995" text-anchor="middle">2</text></g>
+<g><title>B-task_chair-2 task_chair 580×580 mm</title><rect class="chair" x="5250" y="1380" width="580" height="580"/><text class="item" x="5540" y="1705" text-anchor="middle">2</text></g>
+<g><title>B-work_desk-3 work_desk 1000×600 mm</title><rect class="desk" x="6160" y="660" width="1000" height="600"/><text class="item" x="6660" y="995" text-anchor="middle">3</text></g>
+<g><title>B-task_chair-3 task_chair 580×580 mm</title><rect class="chair" x="6370" y="1380" width="580" height="580"/><text class="item" x="6660" y="1705" text-anchor="middle">3</text></g>
+<g><title>B-work_desk-4 work_desk 1000×600 mm</title><rect class="desk" x="7280" y="660" width="1000" height="600"/><text class="item" x="7780" y="995" text-anchor="middle">4</text></g>
+<g><title>B-task_chair-4 task_chair 580×580 mm</title><rect class="chair" x="7490" y="1380" width="580" height="580"/><text class="item" x="7780" y="1705" text-anchor="middle">4</text></g>
+<text class="small" x="400" y="4720">单位 mm · 绿色：门扇全宽方形包络且至少 900 mm · 桌/椅为通用尺寸</text>
+</svg>

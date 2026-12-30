@@ -1,0 +1,9 @@
+{
+  "source": "Local OmniArchitect",
+  "floor_m2": 32.0,
+  "doors": 2.0,
+  "one_face_m2": 79.91,
+  "internal_faces_m2": 90.02,
+  "difference_m2": 10.11,
+  "note": "按墙段单面与按室内面分别计量，隔墙第二面另计。"
+}

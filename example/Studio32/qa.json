@@ -1,0 +1,49 @@
+{
+  "notes": [
+    {
+      "architecture": {
+        "severity": "info",
+        "code": "requirement_no_locator",
+        "text": "B1: no document source and locator supplied"
+      }
+    },
+    {
+      "architecture": {
+        "severity": "info",
+        "code": "requirement_no_locator",
+        "text": "A1: no document source and locator supplied"
+      }
+    },
+    {
+      "architecture": {
+        "severity": "info",
+        "code": "no_external_evidence",
+        "text": "No task brief, verified case record or calibrated reference image was supplied."
+      }
+    }
+  ],
+  "revision": "R2",
+  "status": "ok",
+  "issues": [],
+  "metrics": {
+    "areas": {
+      "A": 13.6,
+      "B": 18.4
+    },
+    "total_m2": 32.0,
+    "paint_m2": 90.02,
+    "doors": 2,
+    "estimate": 9440.76,
+    "currency": "CNY"
+  },
+  "layout": "方案 B · 两侧工位",
+  "checks": [
+    "DXF floor polygons",
+    "OBJ floors and wall volumes",
+    "area schedule",
+    "bill quantities",
+    "linked presentation",
+    "revision agreement"
+  ],
+  "scope": "Concept sample only. Check native files and design manually before use."
+}

@@ -1,0 +1,45 @@
+{
+  "revision": "R2",
+  "metrics": {
+    "areas": {
+      "A": 13.6,
+      "B": 18.4
+    },
+    "total_m2": 32.0,
+    "paint_m2": 90.02,
+    "doors": 2,
+    "estimate": 9440.76,
+    "currency": "CNY"
+  },
+  "lines": [
+    {
+      "key": "F-A",
+      "material": "oak",
+      "label": "会谈区 · 工程木地板",
+      "m2": 13.6,
+      "formula": "闭合分区 A，墙轴面积",
+      "rate": 260,
+      "cost": 3536.0
+    },
+    {
+      "key": "F-B",
+      "material": "carpet",
+      "label": "工作区 · 方块地毯",
+      "m2": 18.4,
+      "formula": "闭合分区 B，墙轴面积",
+      "rate": 135,
+      "cost": 2484.0
+    },
+    {
+      "key": "W-PAINT",
+      "material": "paint",
+      "label": "室内墙面涂饰",
+      "m2": 90.02,
+      "formula": "各墙段（轴线长 × 墙高 − 洞口）× 室内面数",
+      "rate": 38,
+      "cost": 3420.76
+    }
+  ],
+  "basis": "教学样例单价，仅计地面与室内墙面",
+  "exclusions": "墙轴分区与内侧墙面估算，未扣墙厚、未计损耗、基层、税费、措施及其他专业费用。"
+}

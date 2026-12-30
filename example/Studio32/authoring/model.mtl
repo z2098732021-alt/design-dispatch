@@ -1,0 +1,30 @@
+newmtl metal
+Kd 0.100 0.150 0.150
+Ka 0.2 0.2 0.2
+Ks 0 0 0
+
+newmtl fabric
+Kd 0.160 0.350 0.300
+Ka 0.2 0.2 0.2
+Ks 0 0 0
+
+newmtl oak
+Kd 0.630 0.420 0.250
+Ka 0.2 0.2 0.2
+Ks 0 0 0
+
+newmtl carpet
+Kd 0.490 0.480 0.430
+Ka 0.2 0.2 0.2
+Ks 0 0 0
+
+newmtl default
+Kd 0.720 0.720 0.680
+Ka 0.2 0.2 0.2
+Ks 0 0 0
+
+newmtl wall
+Kd 0.850 0.830 0.780
+Ka 0.2 0.2 0.2
+Ks 0 0 0
+

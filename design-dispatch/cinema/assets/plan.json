@@ -1,0 +1,69 @@
+{
+  "title": "旋钮如何锁紧",
+  "fps": 30,
+  "size": [
+    640,
+    360
+  ],
+  "wall_seconds": 7,
+  "forbidden": [
+    "旧版旋钮"
+  ],
+  "shots": [
+    {
+      "id": "overview",
+      "title": "旋钮如何锁紧",
+      "frames": 90,
+      "hold": 1,
+      "in": "whole",
+      "out": "axial",
+      "evidence": "装配台架 A",
+      "action": "沿外壳接近中心轴，末端停稳",
+      "note": "看旋钮中心。锁紧力沿轴传递。",
+      "cue": "停在轴线",
+      "still_frame": 72
+    },
+    {
+      "id": "section",
+      "title": "弹簧在哪里受力",
+      "frames": 90,
+      "hold": 0,
+      "in": "axial",
+      "out": "open",
+      "evidence": "剖面 B",
+      "action": "保持轴向，外壳退开，标出压缩行程",
+      "note": "外壳退开后，可以看见弹簧抵住垫片。",
+      "cue": "指向垫片",
+      "still_frame": 84,
+      "links": [
+        {
+          "box": [
+            0.75,
+            0.8,
+            1,
+            1
+          ],
+          "page": 3
+        }
+      ]
+    }
+  ],
+  "appendix": [
+    {
+      "title": "剖面依据",
+      "image": "section.png",
+      "note": "回到主讲第二段查看弹簧行程。",
+      "links": [
+        {
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "page": 2
+        }
+      ]
+    }
+  ]
+}

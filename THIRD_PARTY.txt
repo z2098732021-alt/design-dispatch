@@ -1,0 +1,2 @@
+Design Dispatch 4.0 Lite. Runtime and dependencies not bundled. See design-dispatch/requirements.txt and licenses of installed libraries.
+Architecture Agent Skills, MIT. See design-dispatch/modules/architecture/vendor/LICENSE and UPSTREAM.md.

@@ -1,0 +1,162 @@
+{
+  "project": "Studio 32",
+  "revision": "R2",
+  "units": "mm",
+  "height": 3000,
+  "style": "warm-minimal",
+  "spaces": [
+    {
+      "id": "A",
+      "name": "会谈区",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          3400,
+          0
+        ],
+        [
+          3400,
+          4000
+        ],
+        [
+          0,
+          4000
+        ]
+      ],
+      "floor": "oak",
+      "use": "meeting",
+      "seats": 4
+    },
+    {
+      "id": "B",
+      "name": "工作区",
+      "polygon": [
+        [
+          3400,
+          0
+        ],
+        [
+          8000,
+          0
+        ],
+        [
+          8000,
+          4000
+        ],
+        [
+          3400,
+          4000
+        ]
+      ],
+      "floor": "carpet",
+      "use": "office",
+      "seats": 4
+    }
+  ],
+  "walls": [
+    {
+      "id": "S",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        8000,
+        0
+      ],
+      "thickness": 120
+    },
+    {
+      "id": "E",
+      "a": [
+        8000,
+        0
+      ],
+      "b": [
+        8000,
+        4000
+      ],
+      "thickness": 120
+    },
+    {
+      "id": "N",
+      "a": [
+        8000,
+        4000
+      ],
+      "b": [
+        0,
+        4000
+      ],
+      "thickness": 120
+    },
+    {
+      "id": "W",
+      "a": [
+        0,
+        4000
+      ],
+      "b": [
+        0,
+        0
+      ],
+      "thickness": 120
+    },
+    {
+      "id": "P",
+      "a": [
+        3400,
+        0
+      ],
+      "b": [
+        3400,
+        4000
+      ],
+      "thickness": 100
+    }
+  ],
+  "openings": [
+    {
+      "id": "ENT",
+      "wall": "S",
+      "offset": 6100,
+      "width": 1000,
+      "height": 2200
+    },
+    {
+      "id": "D1",
+      "wall": "P",
+      "offset": 500,
+      "width": 900,
+      "height": 2100
+    }
+  ],
+  "rates": {
+    "oak": 260,
+    "carpet": 135,
+    "paint": 38
+  },
+  "currency": "CNY",
+  "project_id": "studio32",
+  "bill_library": "国标清单（广东2013）.Qdk",
+  "price_basis": "教学样例单价，仅计地面与室内墙面",
+  "requirements": [
+    {
+      "id": "B1",
+      "text": "满足八个座位",
+      "metric": "total_seats",
+      "op": "=",
+      "value": 8
+    },
+    {
+      "id": "A1",
+      "text": "会谈区轴线面积至少 12 ㎡",
+      "metric": "space_area_m2:A",
+      "op": ">=",
+      "value": 12
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "project": "Studio 32",
+  "revision": "R2",
+  "units": "mm",
+  "coordinate_system": "plan X right, Y up; furniture x/y is lower-left footprint corner",
+  "selected_variant_id": "方案 B · 两侧工位",
+  "variants": [
+    {
+      "id": "方案 A · 北向连续工位",
+      "strategies": {
+        "meeting": "compact",
+        "office": "north_row"
+      },
+      "score": 100,
+      "status": "ok",
+      "fixtures": [
+        {
+          "id": "A-meeting_table-1",
+          "space_id": "A",
+          "kind": "meeting_table",
+          "x_mm": 1100,
+          "y_mm": 1650,
+          "width_mm": 1200,
+          "depth_mm": 700,
+          "facing": null,
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "A-meeting_chair-1",
+          "space_id": "A",
+          "kind": "meeting_chair",
+          "x_mm": 1460,
+          "y_mm": 2450,
+          "width_mm": 480,
+          "depth_mm": 480,
+          "facing": "south",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "A-meeting_chair-2",
+          "space_id": "A",
+          "kind": "meeting_chair",
+          "x_mm": 1460,
+          "y_mm": 1070,
+          "width_mm": 480,
+          "depth_mm": 480,
+          "facing": "north",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "A-meeting_chair-3",
+          "space_id": "A",
+          "kind": "meeting_chair",
+          "x_mm": 520,
+          "y_mm": 1760,
+          "width_mm": 480,
+          "depth_mm": 480,
+          "facing": "east",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "A-meeting_chair-4",
+          "space_id": "A",
+          "kind": "meeting_chair",
+          "x_mm": 2400,
+          "y_mm": 1760,
+          "width_mm": 480,
+          "depth_mm": 480,
+          "facing": "west",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-work_desk-1",
+          "space_id": "B",
+          "kind": "work_desk",
+          "x_mm": 3520,
+          "y_mm": 3140,
+          "width_mm": 1000,
+          "depth_mm": 600,
+          "facing": "south",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-task_chair-1",
+          "space_id": "B",
+          "kind": "task_chair",
+          "x_mm": 3730,
+          "y_mm": 2440,
+          "width_mm": 580,
+          "depth_mm": 580,
+          "facing": "north",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-work_desk-2",
+          "space_id": "B",
+          "kind": "work_desk",
+          "x_mm": 4640,
+          "y_mm": 3140,
+          "width_mm": 1000,
+          "depth_mm": 600,
+          "facing": "south",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-task_chair-2",
+          "space_id": "B",
+          "kind": "task_chair",
+          "x_mm": 4850,
+          "y_mm": 2440,
+          "width_mm": 580,
+          "depth_mm": 580,
+          "facing": "north",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-work_desk-3",
+          "space_id": "B",
+          "kind": "work_desk",
+          "x_mm": 5760,
+          "y_mm": 3140,
+          "width_mm": 1000,
+          "depth_mm": 600,
+          "facing": "south",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-task_chair-3",
+          "space_id": "B",
+          "kind": "task_chair",
+          "x_mm": 5970,
+          "y_mm": 2440,
+          "width_mm": 580,
+          "depth_mm": 580,
+          "facing": "north",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-work_desk-4",
+          "space_id": "B",
+          "kind": "work_desk",
+          "x_mm": 6880,
+          "y_mm": 3140,
+          "width_mm": 1000,
+          "depth_mm": 600,
+          "facing": "south",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-task_chair-4",
+          "space_id": "B",
+          "kind": "task_chair",
+          "x_mm": 7090,
+          "y_mm": 2440,
+          "width_mm": 580,
+          "depth_mm": 580,
+          "facing": "north",
+          "source": "generic design assumption; verify selected product"
+        }
+      ],
+      "space_reviews": [
+        {
+          "space_id": "A",
+          "name": "会谈区",
+          "use": "meeting",
+          "strategy": "compact",
+          "placed_seats": 4,
+          "requested_seats": 4,
+          "chair_edge_min_mm": 520.0,
+          "central_aisle_mm": null,
+          "path": {
+            "checked": true,
+            "reachable_fraction": 1.0,
+            "door_sources": 1,
+            "grid_mm": 100,
+            "method": "100 mm occupancy grid with 450 mm furniture offset; indicative only"
+          },
+          "issues": []
+        },
+        {
+          "space_id": "B",
+          "name": "工作区",
+          "use": "office",
+          "strategy": "north_row",
+          "placed_seats": 4,
+          "requested_seats": 4,
+          "chair_edge_min_mm": 330.0,
+          "central_aisle_mm": null,
+          "path": {
+            "checked": true,
+            "reachable_fraction": 1.0,
+            "door_sources": 2,
+            "grid_mm": 100,
+            "method": "100 mm occupancy grid with 450 mm furniture offset; indicative only"
+          },
+          "issues": []
+        }
+      ],
+      "issues": [],
+      "metrics": {
+        "fixture_count": 13,
+        "placed_seats": 8,
+        "requested_seats": 8,
+        "error_count": 0,
+        "review_count": 0
+      }
+    },
+    {
+      "id": "方案 B · 两侧工位",
+      "strategies": {
+        "meeting": "compact",
+        "office": "side_banks"
+      },
+      "score": 100,
+      "status": "ok",
+      "fixtures": [
+        {
+          "id": "A-meeting_table-1",
+          "space_id": "A",
+          "kind": "meeting_table",
+          "x_mm": 1100,
+          "y_mm": 1650,
+          "width_mm": 1200,
+          "depth_mm": 700,
+          "facing": null,
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "A-meeting_chair-1",
+          "space_id": "A",
+          "kind": "meeting_chair",
+          "x_mm": 1460,
+          "y_mm": 2450,
+          "width_mm": 480,
+          "depth_mm": 480,
+          "facing": "south",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "A-meeting_chair-2",
+          "space_id": "A",
+          "kind": "meeting_chair",
+          "x_mm": 1460,
+          "y_mm": 1070,
+          "width_mm": 480,
+          "depth_mm": 480,
+          "facing": "north",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "A-meeting_chair-3",
+          "space_id": "A",
+          "kind": "meeting_chair",
+          "x_mm": 520,
+          "y_mm": 1760,
+          "width_mm": 480,
+          "depth_mm": 480,
+          "facing": "east",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "A-meeting_chair-4",
+          "space_id": "A",
+          "kind": "meeting_chair",
+          "x_mm": 2400,
+          "y_mm": 1760,
+          "width_mm": 480,
+          "depth_mm": 480,
+          "facing": "west",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-work_desk-1",
+          "space_id": "B",
+          "kind": "work_desk",
+          "x_mm": 3700,
+          "y_mm": 1500,
+          "width_mm": 600,
+          "depth_mm": 900,
+          "facing": "east",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-task_chair-1",
+          "space_id": "B",
+          "kind": "task_chair",
+          "x_mm": 4400,
+          "y_mm": 1660,
+          "width_mm": 580,
+          "depth_mm": 580,
+          "facing": "west",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-work_desk-2",
+          "space_id": "B",
+          "kind": "work_desk",
+          "x_mm": 7100,
+          "y_mm": 1500,
+          "width_mm": 600,
+          "depth_mm": 900,
+          "facing": "west",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-task_chair-2",
+          "space_id": "B",
+          "kind": "task_chair",
+          "x_mm": 6420,
+          "y_mm": 1660,
+          "width_mm": 580,
+          "depth_mm": 580,
+          "facing": "east",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-work_desk-3",
+          "space_id": "B",
+          "kind": "work_desk",
+          "x_mm": 3700,
+          "y_mm": 2700,
+          "width_mm": 600,
+          "depth_mm": 900,
+          "facing": "east",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-task_chair-3",
+          "space_id": "B",
+          "kind": "task_chair",
+          "x_mm": 4400,
+          "y_mm": 2860,
+          "width_mm": 580,
+          "depth_mm": 580,
+          "facing": "west",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-work_desk-4",
+          "space_id": "B",
+          "kind": "work_desk",
+          "x_mm": 7100,
+          "y_mm": 2700,
+          "width_mm": 600,
+          "depth_mm": 900,
+          "facing": "west",
+          "source": "generic design assumption; verify selected product"
+        },
+        {
+          "id": "B-task_chair-4",
+          "space_id": "B",
+          "kind": "task_chair",
+          "x_mm": 6420,
+          "y_mm": 2860,
+          "width_mm": 580,
+          "depth_mm": 580,
+          "facing": "east",
+          "source": "generic design assumption; verify selected product"
+        }
+      ],
+      "space_reviews": [
+        {
+          "space_id": "A",
+          "name": "会谈区",
+          "use": "meeting",
+          "strategy": "compact",
+          "placed_seats": 4,
+          "requested_seats": 4,
+          "chair_edge_min_mm": 520.0,
+          "central_aisle_mm": null,
+          "path": {
+            "checked": true,
+            "reachable_fraction": 1.0,
+            "door_sources": 1,
+            "grid_mm": 100,
+            "method": "100 mm occupancy grid with 450 mm furniture offset; indicative only"
+          },
+          "issues": []
+        },
+        {
+          "space_id": "B",
+          "name": "工作区",
+          "use": "office",
+          "strategy": "side_banks",
+          "placed_seats": 4,
+          "requested_seats": 4,
+          "chair_edge_min_mm": 560.0,
+          "central_aisle_mm": 1440,
+          "path": {
+            "checked": true,
+            "reachable_fraction": 1.0,
+            "door_sources": 2,
+            "grid_mm": 100,
+            "method": "100 mm occupancy grid with 450 mm furniture offset; indicative only"
+          },
+          "issues": []
+        }
+      ],
+      "issues": [],
+      "metrics": {
+        "fixture_count": 13,
+        "placed_seats": 8,
+        "requested_seats": 8,
+        "error_count": 0,
+        "review_count": 0
+      }
+    }
+  ],
+  "review_basis": {
+    "door_approach_min_mm": 900,
+    "door_envelope_depth_rule": "max(900 mm, opening width)",
+    "chair_wall_preference_mm": 300,
+    "aisle_target_mm": 900,
+    "door_model": "conservative square swing envelope on both in-room sides; hinge/hand not supplied",
+    "approval": "concept test fit only; local code, fire safety, accessibility and product dimensions require project review"
+  }
+}

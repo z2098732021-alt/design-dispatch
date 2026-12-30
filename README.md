@@ -1,0 +1,48 @@
+# Design Dispatch · 环境设计工作流
+
+[![License](https://img.shields.io/badge/license-Apache%202.0-186554.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/z2098732021-alt/design-dispatch)](https://github.com/z2098732021-alt/design-dispatch/releases/latest)
+
+An agent workflow for spatial design, versioned drawings, 3D models, estimates and presentation QA.
+
+把任务书、底图和最近改动交给本地 Agent。总控用 Grill-me 逐项确认关键取舍，安排调研、制图、建模与评审，按同一版空间数据检查成果。支持从中断位置继续，修改后只退回受影响的工作。
+
+![Studio 32 · 单层办公空间联动示例](example/Studio32/release/axon.png)
+
+## 快速使用
+
+从 [Releases](https://github.com/z2098732021-alt/design-dispatch/releases/latest) 下载一个发行包。Windows x64 推荐 Win64-Offline，内含隔离 Python 和依赖。Lite 或本仓库源码需要 Python 3.11+，首次安装需要联网获取二进制依赖。请用 SHA256SUMS.txt 核对下载文件。
+
+在能运行本地命令的 Agent 中打开解压后的目录，发送以下指令。
+
+> 读取根目录 AGENTS.md，按当前宿主自动配置 Design Dispatch。使用独立 Studio 工作区，完成安装和样例验收，报告实际可用的接口和缺项，保留我的全局设置。
+
+安装后可直接开工。
+
+> 使用 design-dispatch 处理这次环境设计任务。先确认底稿和已定事项，只对影响结果的取舍一次问一个问题，按可用岗位自动分工，最后从交付目录复验。
+
+[中文安装说明](先读我.txt) · [项目调度](design-dispatch/references/run.md) · [联动生产命令](design-dispatch/references/pipeline.md) · [集成取舍](design-dispatch/references/integrations.md) · [验收范围](design-dispatch/references/validation.md)
+
+离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
+
+## 工作流程
+
+|阶段|执行方式|
+|---|---|
+|需求对齐|提取任务书、案例和图纸依据，记录未决问题和验收条件|
+|岗位调度|依赖、软件锁、空位和任务卡由脚本管理，主代理调用宿主提供的子代理接口。无接口时按岗位顺序执行|
+|空间推敲|比较分区、家具、门区、通行与材料，按修订关联空间编号|
+|生产|默认可生成 DXF、OBJ、SVG、HTML 和 CSV。选配 AutoCAD、SketchUp、Blender、OfficeCLI 后可生成原生文件|
+|复验与返工|检查几何、数量、修订、文件摘要和候选包，按受影响的分支重做|
+
+## 示例与限制
+
+示例为合成的 32 ㎡ 办公空间。隔墙移动 400 mm 后，会谈区面积从 12 ㎡ 增加到 13.6 ㎡，工作区通道由 1840 mm 缩至 1440 mm，教学饰面估算增加 200 元。用 [输入文件](design-dispatch/assets/studio32.json) 和 [复现命令](design-dispatch/references/pipeline.md) 可以检查第一轮拦截与第二轮打包。
+
+自动几何生成限单层正交办公室和会谈空间。复杂建筑、住宅、展陈、景观采用通用协作流程，须按实际项目深化。规则检查不能替代施工审查、消防、无障碍或正式计价。斯维尔支持候选清单及只读对账。专业软件、许可证、外部模型和宿主接口需自行提供。
+
+安装器适配 Codex、Claude Code、Gemini CLI 和通用目录。已在 Windows 验证两种安装方式，其他平台及客户端自动发现情况有待实测。仅使用可信的本机程序和配置。公开项目前请核对原生文件的作者、工作路径及嵌入数据。
+
+## 许可
+
+本项目原创部分采用 [Apache License 2.0](LICENSE)。第三方组件遵循各自的许可证，见 [NOTICE](NOTICE)、[THIRD_PARTY.txt](THIRD_PARTY.txt) 和 [Architecture Agent Skills 的 MIT 许可](design-dispatch/modules/architecture/vendor/LICENSE)。
