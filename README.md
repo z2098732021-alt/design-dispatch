@@ -25,6 +25,10 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
 
+## 4.4 设计方案
+
+[方案比较与匿名评阅](design-dispatch/references/concepts.md) 复核同一底图下的不同分区，生成同尺度平面、剖轴测、真实路线和灯位建议。另附庭院、展厅、商店的共用几何验例。
+
 ## 4.3 家具与空间规划
 
 [从底图规划](design-dispatch/references/planning.md) 可比较已有布局、规则搜索与 CP-SAT。用[未分区样例](design-dispatch/assets/office-shell.json)生成两个房间、隔墙和门，复核入口至每一席的连续通路。当前自动分区限矩形单层、单入口和两个房间。

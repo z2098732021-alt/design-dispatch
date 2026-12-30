@@ -42,6 +42,7 @@ chapters.extend(
 chapters.append(("审阅与改稿", "references/checkpoints.md"))
 chapters.append(("项目几何与交换","references/exchange.md"))
 chapters.append(("从底图规划","references/planning.md"))
+chapters.append(("方案比较与匿名评阅","references/concepts.md"))
 index = {p: f"#c{i:02d}" for i, (_, p) in enumerate(chapters, 1)}
 nav = ""
 body = ""

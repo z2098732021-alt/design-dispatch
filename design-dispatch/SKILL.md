@@ -33,6 +33,8 @@ description: Environmental design studio workflow for architecture, interiors, l
 
 ## 4 制作与交付
 
+[方案比较与匿名评阅](references/concepts.md) 在 design 运行时，用同一底图生成至少两个不同分区。回读净面积和全席通路，按场地与案例比较取舍。审阅页、修订和选定方案一起留证，匿名评阅时单独保管对应表。
+
 [从底图规划](references/planning.md) 已分区用 fit，未分区的两室办公场地用 plan，按硬约束和入口至座位的真实通路验收。明确报告已证无解的适用范围、超时及资料缺项。
 
 先按[项目几何与交换](references/exchange.md)核对来源、固定构件和面积口径。新建、改稿和换机分别记录证据。定稿前试算最容易失败的动作。小型单层正交办公及会谈概念全案，按[联动生产](references/pipeline.md)把任务书和已核对的底图转成一份项目数据，使用 scripts/dispatch.py build、verify。返工先判断源设计变化还是成品损坏。原生软件只使用可信且已核对的本机路径。其他项目按下述专业路线处理，禁止为适配示例改题。
