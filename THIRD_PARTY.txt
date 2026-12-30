@@ -1,2 +1,2 @@
-Design Dispatch 4.0 Lite. Runtime and dependencies not bundled. See design-dispatch/requirements.txt and licenses of installed libraries.
+Design Dispatch Lite omits the runtime and dependencies. The Win64 package includes offline-licenses, runtime/LICENSE.txt and the original wheel notices. See design-dispatch/requirements.txt and licenses of installed libraries.
 Architecture Agent Skills, MIT. See design-dispatch/modules/architecture/vendor/LICENSE and UPSTREAM.md.

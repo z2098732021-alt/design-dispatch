@@ -1,9 +1,9 @@
 ---
 name: design-dispatch
-description: Environmental design studio workflow for architecture, interiors, landscape and exhibits. 环境设计一体化工作流。用户要求统筹环境设计、建筑、室内、展陈课程作业，整套完成、自动分工、按 Orca 多 Bot 方式协作或跨图模预算汇报联动改稿时启用。内置 grill-me 逐项需求对齐、自动子代理调度、设计深化、独立质检、定向返工、续作和最终交付。单纯咨询不启动制作。
+description: Environmental design studio workflow for architecture, interiors, landscape and exhibits. 环境设计一体化工作流。用户要求统筹环境设计、建筑、室内、展陈课程作业，整套完成、自动分工、按 Orca 多 Bot 方式协作或跨图模预算汇报联动改稿时启用。内置 grill-me 重要取舍对齐、自动子代理调度、设计深化、独立质检、定向返工、续作和最终交付。单纯咨询不启动制作。
 ---
 
-# 环境设计工作流 4.0
+# 环境设计工作流
 
 先从本技能目录读取 LOCAL.md（已配置时），使用其中的解释器和工作区。未配置时先读 [部署说明](references/portable.md)。不得把技能包本身当作用户项目。
 
@@ -17,11 +17,11 @@ description: Environmental design studio workflow for architecture, interiors, l
 
 读取[设计流程](references/course.md)和[岗位手册](references/studio.md)。先核对指定工作区、任务书、底图和最近修订。用[工作底表](references/forms.md)记录要求、证据和版本，复用现有项目结构。没有明确要求的交付物不擅自增加。遇到影响方案或交付的未决取舍、必要输入缺失或用户指定签核时，仅暂停依赖该决定的工作。
 
-执行内置 [grill-me 需求对齐](references/alignment.md)。先查证，再逐个解决关键取舍。每次只问一个问题，给出推荐、依据和代价。收到回答后用一句话确认，写入工作底表并更新派单。遇到已定事项、常规选择或安全默认值时直接推进。用户只要求讨论方案时对齐后停在讨论范围。
+执行内置 [grill-me 需求对齐](references/alignment.md) 与 [审阅约定](references/checkpoints.md)。先查证，常规改动直接处理并复验。只对影响行动的设计方向、硬约束、交付范围、新增授权、重大返工风险和约定审阅提问。总控合并岗位冲突，一次给出建议和影响，允许一句话确认。新全案同时提出停点和等待策略，按明确答复执行，续作沿用已核实决定。只要求讨论时停在讨论范围。
 
 ## 2 建立任务图
 
-实际制作先按[生产手册](references/production.md)确定最难的样本、检查方法及授权边界。按[调度说明](references/run.md)选取最小路线。新建用 scripts/project.py new，续作用 scripts/workflow.py show 和 verify。主代理唯一写状态。先验收 brief，按 ready 派工，每次回收或恢复时先看 waiting、recheck 和 decisions，再看 ready，直到 release 验收。脚本计算依赖和返工范围，实际派发由当前主代理执行。没有 Python 时在上下文维护相同任务表。用户只要求复核时只交报告。
+实际制作先按[生产手册](references/production.md)确定最难的样本、检查方法及授权边界。按[调度说明](references/run.md)选取最小路线。新建用 scripts/project.py new，续作用 scripts/workflow.py show 和 verify。主代理唯一写状态。先验收 brief，按 ready 派工，每次回收或恢复时先看 agreement、waiting_reviews、waiting、recheck 和 decisions，再看 ready，直到 release 验收。脚本计算依赖和返工范围，实际派发由当前主代理执行。没有 Python 时在上下文维护相同任务表。用户只要求复核时只交报告。
 
 ## 3 自动派工
 

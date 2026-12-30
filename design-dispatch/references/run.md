@@ -40,6 +40,8 @@ Invoke-DesignStep 'audit.py' @('--doctor')
 
 ## 二、状态和派工
 
+新全案先读[审阅约定与换机](checkpoints.md)。完整路线默认先提出平面、代表性视图两处停点。等待策略须获明确确认。show 中查看 agreement、waiting_reviews 和 local_recheck。
+
 下列动作接在 python 脚本路径/workflow.py 状态路径 后。所有变更都要 --note。show 返回 ready、running、waiting、recheck、decisions 和修订号。主代理为唯一写入者，控制表写入时使用系统锁，异常退出后空的 .lock 文件可保留。
 
 |动作|参数与依据|

@@ -1,4 +1,4 @@
 interface:
   display_name: "环境设计一体化工作流"
-  short_description: "逐项对齐关键取舍，自动分配子代理，联动方案、图模、预算、汇报与复验"
-  default_prompt: "使用 $design-dispatch 统筹这次环境设计作业，先核对已有决定，逐项对齐关键取舍，再自动分工、整合并验收任务书要求的成果。"
+  short_description: "只询问影响结果的取舍，自动分配子代理，联动方案、图模、预算、汇报与复验"
+  default_prompt: "使用 $design-dispatch 统筹这次环境设计作业，先核对已有决定，只询问影响结果的取舍，再自动分工、整合并验收任务书要求的成果。"

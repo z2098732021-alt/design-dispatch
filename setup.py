@@ -122,6 +122,7 @@ def main():
     print("Running workflow tests and sample ...",flush=True)
     provisional=target if target.exists() else HERE/NAME
     call(provisional/"tests/test_studio.py")
+    call(provisional/"tests/test_review.py")
     call(provisional/"tests/test_pipeline.py")
     with tempfile.TemporaryDirectory(dir=env,prefix="trial-") as tmp:
         proof=json.loads(call(provisional/"scripts/demo.py",Path(tmp)/"example"))
@@ -136,7 +137,7 @@ def main():
     report=json.loads(call(target/"scripts/audit.py","--doctor"))
     profile={key:program(exe_name) for key,exe_name in [("dwg","accoreconsole"),("sdk","SketchUpAPI.dll"),("office","officecli"),("blender","blender")]}
     (env/"detected.json").write_text(json.dumps(profile,ensure_ascii=False,indent=2),encoding="utf8")
-    report.update(version=data["version"],pipeline="R1 blocked / R2 verified / archive and repair tested",agent=agent,skill=str(target),python_executable=str(exe),demo=proof,tests="passed",
+    report.update(version=data["version"],review_tests="agreement, waiting, rejection, relocation, packaging",pipeline="R1 blocked / R2 verified / archive and repair tested",agent=agent,skill=str(target),python_executable=str(exe),demo=proof,tests="passed",
         tools_detected_only={name:program(name) for name in ("officecli","ffmpeg","ffprobe","blender","acad","SketchUp","ths")},
         needs_host_check=["subagents","MCP","active documents","licenses","GUI playback"])
     (env/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf8")

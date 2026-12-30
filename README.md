@@ -5,7 +5,7 @@
 
 An agent workflow for spatial design, versioned drawings, 3D models, estimates and presentation QA.
 
-把任务书、底图和最近改动交给本地 Agent。总控用 Grill-me 逐项确认关键取舍，安排调研、制图、建模与评审，按同一版空间数据检查成果。支持从中断位置继续，修改后只退回受影响的工作。
+把任务书、底图和最近改动交给本地 Agent。总控先查证，合并需要你判断的关键取舍，安排调研、制图、建模与评审，按同一版空间数据检查成果。支持从中断位置继续，修改后只退回受影响的工作。
 
 ![Studio 32 · 单层办公空间联动示例](example/Studio32/release/axon.png)
 
@@ -19,11 +19,17 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 安装后可直接开工。
 
-> 使用 design-dispatch 处理这次环境设计任务。先确认底稿和已定事项，只对影响结果的取舍一次问一个问题，按可用岗位自动分工，最后从交付目录复验。
+> 使用 design-dispatch 处理这次环境设计任务。先确认底稿和已定事项，先约定审阅停点和等待方式，只问会改变结果的问题，按可用岗位自动分工，最后从交付目录复验。
 
 [中文安装说明](先读我.txt) · [项目调度](design-dispatch/references/run.md) · [联动生产命令](design-dispatch/references/pipeline.md) · [集成取舍](design-dispatch/references/integrations.md) · [验收范围](design-dispatch/references/validation.md)
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
+
+## 4.1 审阅和协作
+
+[停点与改稿示例](design-dispatch/references/checkpoints.md) · [自动回归与版本记录](design-dispatch/references/validation.md)
+
+新全案可一次约定平面、代表性视图等停点和等待方式。用户确认绑定具体预览和修订，复验后才进入下一步。常规标注直接修改。换机按相对路径和文件摘要恢复可核实的决定，重新检查本机权限和工具。
 
 ## 工作流程
 
