@@ -5,6 +5,8 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from geo import validate,need
+sys.path.insert(0,str(HERE.parents[1]/"scripts"))
+from takeoff import basis,ledger
 def dump(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf8")
 def read(p):return json.loads(p.read_text(encoding="utf-8-sig"))
 def money(n):return float(D(str(n)).quantize(D(".01"),rounding=ROUND_HALF_UP))
@@ -37,9 +39,9 @@ def run(d,out,omni=None):
     need(all(isinstance(r,(float,int)) and math.isfinite(r) and r>=0 for r in rates.values()),"单价无效")
     parts=[];boq=[];rooms=[]
     def item(key,material,label,qty,formula):
-        price=rates.get(material)
-        if price is None:issues.append("缺单价 "+material)
-        boq.append(dict(key=key,material=material,label=label,m2=qty,formula=formula,rate=price,cost=money(D(str(qty))*D(str(price))) if price is not None else None))
+        price,ref=basis(d,material)
+        if price is None:issues.append("缺单价或取价依据 "+material)
+        boq.append(dict(key=key,material=material,label=label,m2=qty,formula=formula,rate=price,rate_evidence=ref,cost=money(D(str(qty))*D(str(price))) if price is not None else None))
     for r in d["spaces"]:
         area=areas[r['id']];key=r['floor'];m=catalog["floor"][key]
         rooms.append(dict(id=r["id"],name=r["name"],material=m[0],color=m[1],joint=m[2],limit=m[3],review=m[4],area=area))
@@ -56,7 +58,8 @@ def run(d,out,omni=None):
     table(out/"wall_faces.csv",[["墙段","长度mm","层高mm","室内面数","单面扣洞㎡","涂饰面积㎡"]]+parts)
     table(out/"schedule.csv",[["编号","空间","完成面","分区面积㎡","收口","风险","复验"]]+[[r[k] for k in ["id","name","material","area","joint","limit","review"]] for r in rooms])
     dump(out/"materials.json",dict(style=style,rooms=rooms))
-    dump(out/"estimate.json",dict(revision=d['revision'],metrics=metrics,lines=boq,basis=d.get("price_basis","输入单价未经询价，仅作方案比较"),exclusions="墙轴分区与内侧墙面估算，未扣墙厚、未计损耗、基层、税费、措施及其他专业费用。"))
+    dump(out/"estimate.json",dict(revision=d['revision'],metrics=metrics,lines=boq,basis=("分项取价见工程量明细，来源及税费条件待人工核对" if d.get("rate_sources") else d.get("price_basis") or "未提供取价依据"),exclusions="墙轴分区与内侧墙面估算，未扣墙厚、未计损耗、基层、税费、措施及其他专业费用。"))
+    dump(out/"takeoff.json",ledger(d))
     dump(out/"omni_project.json",exchange(d,cuts))
     if omni:dump(out/"omni_check.json",check_omni(omni,out/"omni_project.json",metrics))
     codes={"oak":"011104002","carpet":"011104001","paint":"011407001"} if d.get("bill_library")=="国标清单（广东2013）.Qdk" else {}

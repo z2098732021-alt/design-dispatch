@@ -112,6 +112,17 @@
       }
     ]
   },
+  "assemblies": {
+    "P": {
+      "source": "教学样例拟定的 100 mm 隔墙，板材、龙骨及做法需以选定系统复核",
+      "material_code": "partition",
+      "layers": [
+        {"name": "石膏板", "thickness_mm": 12.5},
+        {"name": "轻钢龙骨与吸声填充层", "thickness_mm": 75},
+        {"name": "石膏板", "thickness_mm": 12.5}
+      ]
+    }
+  },
   "requirements": [
     {
       "id": "CAP",

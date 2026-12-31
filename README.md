@@ -25,6 +25,10 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
 
+## 4.6 构造与计量
+
+[墙面展开与取价复核](design-dispatch/references/detailing.md) 生成墙体展开 DXF、分层剖面和逐洞口算量，选配 DWG 重开。单价缺少来源时保留缺项，复核清单、计算式和汇报总价。
+
 ## 4.5 跨软件改稿
 
 [改稿与专业扩展](design-dispatch/references/sync.md) 以已确认版本比对 DXF、IFC 和可选的 DWG、SKP、BLEND 改动，复算隔墙、门、面积和通路。支持保留原件的局部更新和多来源冲突复核。

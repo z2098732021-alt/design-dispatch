@@ -76,6 +76,11 @@ def validate_base(source):
 
 def evidence(d):
     data = measure(d)
+    if d.get("assemblies"):
+        from detail_sheets import profiles
+        from takeoff import ledger
+
+        profiles(d, ledger(d))
     require(
         all(c["status"] == "met" for c in data["checks"]),
         f"Area check: {data['checks']}",

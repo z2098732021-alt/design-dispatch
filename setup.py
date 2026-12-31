@@ -123,7 +123,7 @@ def main():
     provisional=target if target.exists() else HERE/NAME
     call(provisional/"tests/test_studio.py")
     call(provisional/"tests/test_review.py")
-    for test in ("test_dxf.py","test_ifc.py","test_spatial.py","test_layout.py","test_planning.py","test_concepts.py","test_sync.py","test_merge_ifc.py","test_pipeline.py"):
+    for test in ("test_dxf.py","test_ifc.py","test_spatial.py","test_layout.py","test_planning.py","test_concepts.py","test_sync.py","test_merge_ifc.py","test_technical.py","test_pipeline.py"):
         call(provisional/"tests"/test)
     with tempfile.TemporaryDirectory(dir=env,prefix="trial-") as tmp:
         proof=json.loads(call(provisional/"scripts/demo.py",Path(tmp)/"example"))

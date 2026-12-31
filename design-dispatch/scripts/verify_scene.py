@@ -80,6 +80,12 @@ def verify(root):
         cut=cuts[w["id"]]
         v=sum(Polygon(x['polygon']).area*(x['z1']-x['z0']) for x in boxes)
         need(abs(v-(cut["length"]*doc["height"]-cut["deduct"]*1e6)*w['thickness'])<1,"door volume "+w["id"])
+    if (root/"technical").exists() or (root/"studio/takeoff.json").exists():
+        from takeoff import verify_ledger
+        from detail_sheets import verify as verify_details
+        q=verify_ledger(root,doc)
+        verify_details(root,doc,q)
+        if q["missing_rates"]:issues.append({"missing_price_evidence":q["missing_rates"]})
     est=read(root/'studio/estimate.json');m=est['metrics']
     need(m['areas']==areas,"quantity area")
     rows=list(csv.reader((root/'studio/quantities.csv').open(encoding='utf-8-sig')))[1:]
@@ -117,4 +123,4 @@ def verify(root):
     if (cad/"model.skp").exists():
         report=read(cad/"skp-readback.json")
         need(report["matched_groups"]==report["groups"]>0 and report["max_group_bbox_error_mm"]<.1 and report["bytes"]==(cad/"model.skp").stat().st_size,"SKP evidence")
-    return dict(notes=notes,revision=doc['revision'],status='review' if issues else 'ok',issues=issues,metrics=m,layout=best['id'],checks=['DXF floor polygons','OBJ floors and wall volumes','area schedule','bill quantities','linked presentation','revision agreement'],scope="Concept sample only. Check native files and design manually before use.")
+    return dict(notes=notes,revision=doc['revision'],status='review' if issues else 'ok',issues=issues,metrics=m,layout=best['id'],checks=(['Wall elevations, dimensions and assemblies','Component and price ledger'] if (root/"technical").exists() else [])+['DXF floor polygons','OBJ floors and wall volumes','area schedule','bill quantities','linked presentation','revision agreement'],scope="Concept sample only. Check native files and design manually before use.")

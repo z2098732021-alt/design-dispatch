@@ -186,12 +186,12 @@ def build(a):
             redo = {n.split("/")[0] for n in bad} & set(JOBS)
             previous_options = read(old / "receipt.json")["options"]
             for flag in previous_options:
-                need(getattr(a, flag), f"Re-supply --{flag} for repair")
+                need(getattr(a, flag), f"Re-supply --{flag.replace('_','-')} for repair")
             need(
                 not any(n.startswith("basis/") for n in bad),
                 "Source evidence changed. Restore or create a new revision.",
             )
-            if a.omni:
+            if a.omni or not (old/"studio/takeoff.json").exists():
                 redo.add("studio")
             if a.dwg or a.blender or a.sdk:
                 redo.add("authoring")
@@ -247,7 +247,7 @@ def build(a):
         "Resolve design decisions before execution",
     )
     out.parent.mkdir(parents=True, exist_ok=True)
-    options = [k for k in ["omni", "dwg", "blender", "sdk", "office"] if getattr(a, k)]
+    options = [k for k in ["omni", "dwg", "blender", "sdk", "office","native_details"] if getattr(a, k)]
     with tempfile.TemporaryDirectory(dir=out.parent, prefix="dd4-") as work:
         root = Path(work) / "candidate"
         root.mkdir()
@@ -321,6 +321,12 @@ def build(a):
         save(package/"fixed.json",fixed_index(normalized))
         save(package/"areas.json",measure(normalized))
         bridge(normalized,package)
+        from detail_sheets import create
+        create(root,doc)
+        if a.native_details:
+            need(a.dwg,"Native details require AutoCAD Core Console")
+            from detail_sheets import native_check as detail_check
+            detail_check(root,doc,a.dwg,a.cache)
         make(root, old if not a.repair else None, a.office)
         qa = verify(root)
         save(root / "qa.json", qa)
@@ -358,6 +364,7 @@ def pack(root, dest, state=None):
     )
     allowed = {
         "release": {".html", ".png", ".pptx", ".blend"},
+        "technical": {".html",".dxf",".dwg",".json"},
         "exchange": {".ifc",".dxf",".json"},
         "authoring": {".obj", ".mtl", ".dwg", ".dxf", ".skp"},
         "studio": {".csv"},
@@ -380,6 +387,7 @@ def pack(root, dest, state=None):
             "architecture/checks.json",
             "interiors/layouts.json",
             "studio/estimate.json",
+            "studio/takeoff.json",
             "studio/materials.json",
             "studio/omni_check.json",
             "authoring/geometry.json",
@@ -441,6 +449,8 @@ def main():
         b.add_argument("--" + flag, type=Path)
     b.add_argument("--move", nargs=2, metavar=("WALL", "DELTA_MM"))
     b.add_argument("--repair", action="store_true")
+    b.add_argument("--cache",type=Path)
+    b.add_argument("--native-details",action="store_true")
     v = sub.add_parser("verify")
     v.add_argument("root", type=Path)
     z = sub.add_parser("pack")

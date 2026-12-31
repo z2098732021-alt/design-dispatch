@@ -83,11 +83,11 @@ def host(fmt):
 
 
 @contextmanager
-def session(fmt, cache=None):
+def session(fmt, cache=None, binary=None):
     """One active writer per adapter per account, OS-released even after a process exit."""
     from review_policy import guard
 
-    binary = host(fmt)
+    binary = Path(binary).resolve(strict=True) if binary else host(fmt)
     module_path = adapter(fmt, cache)
     with guard(Path(tempfile.gettempdir()) / ("design-dispatch-" + fmt + ".session")):
         if fmt == "blend":

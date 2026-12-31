@@ -84,6 +84,8 @@ class NativeRoundtrip(unittest.TestCase):
             doc = plan(load(ROOT / "assets/office-shell.json"), count=1, time_limit=25)[
                 "candidates"
             ][0]["project"]
+            # This test exercises a freely editable construction code. A specified assembly is locked separately.
+            doc.pop("assemblies", None)
             save(src, doc)
             status, both = exercise(src, folder)
             self.assertEqual(set(status), set(FORMATS))

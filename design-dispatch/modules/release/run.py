@@ -40,6 +40,7 @@ body{{margin:auto;max-width:1120px;background:#f7f6f1;color:#153d37;font:16px/1.
 <p>{route_label}　{esc(path_text)}。仅为粗筛，未核验无障碍通行。<br>按墙体轴线计算分区面积。门洞及家具使用范围见平面，通道以当前座椅位置测算。<a href="../interiors/review.html">比较布置方案</a>　<a href="../architecture/design.html">查看空间推敲</a></p>
 {('<img src="'+selected+'" alt="平面">') if pic.exists() else ''}
 <h2>02　{esc(style["name"])}</h2><p>{esc(style['focus'])} {esc(style['light'])}</p><div class="rooms">{legend}</div>
+<p><a href="../technical/walls.html">逐墙展开、洞口尺寸与分层</a>　<a href="../studio/takeoff.json">逐构件计量与取价记录</a></p>
 <h2>03　饰面估算　{esc(total)}</h2><section><table>{tr(['项目','数量 ㎡','单价','小计'])}{''.join(tr([x['label'],fnum(x['m2']),fnum(x['rate']),fnum(x['cost'])]) for x in rows)}</table></section>
 <p>{esc(est['basis'])}。{esc(est['exclusions'])}</p></html>"""
     (out/'index.html').write_text(body,encoding="utf8")
