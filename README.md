@@ -25,6 +25,10 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
 
+## 4.8 实测边界与改稿算量
+
+[量测边界与改稿对照](design-dispatch/references/intake.md) 保留室内可用边界、从墙面推导轴线，按指定墙位及门位比选。净地面、隔墙涂饰、逐席路线和费用变化可回查。
+
 ## 4.7 室内视角与交付核验
 
 [表现与汇报](design-dispatch/references/presentation.md) 可从剖轴测场景复原全高室内视角，按同一修订生成 OfficeCLI 汇报、比较净面积并回读图片与清单。按委托声明的必交文件检查缺项。

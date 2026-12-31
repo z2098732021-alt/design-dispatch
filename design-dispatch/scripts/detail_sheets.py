@@ -225,7 +225,7 @@ def drawing(d, q):
                 f"<p>{esc(o['id'])}　距起点 {o['offset_mm']:g} mm，洞宽 {o['width_mm']:g} × 高 {o['height_mm']:g}，每面扣 {o['each_m2']:g} ㎡。</p>"
             )
         body.append(
-            f"<p>涂饰计量　{w['formula']} = <b>{w['net_finish_m2']:g} ㎡</b></p>"
+            f"<p>{'涂饰计量' if 'billed' not in w else '计入涂饰' if w['billed'] else '不计价，供复核'}　{w['formula']} = <b>{w['net_finish_m2']:g} ㎡</b></p>"
         )
         if k in specs:
             spec = specs[k]

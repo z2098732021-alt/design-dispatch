@@ -20,6 +20,8 @@ OUTPUTS = {
             "exchange/project.dxf",
             "technical/details.dxf",
             "technical/walls.html",
+            "technical/revision.html",
+            "technical/revision.json",
             "authoring/plan.dxf",
             "authoring/model.obj",
             "release/index.html",
@@ -178,6 +180,14 @@ def slides(path):
             yield part.find("./{*}cSld").get("name"), texts, images
 
 
+def cover(doc,m):
+    if doc.get("survey_faces"):
+        from shapely import Polygon
+        value=Polygon(doc["survey_faces"]["shell"]).area/1e6
+        return f"{value:.2f} ㎡","室内外框面积"
+    return f"{m['total_m2']:g} ㎡","轴线分区面积"
+
+
 def verify_deck(path, doc, summary, images, ledger, est):
     pages = list(slides(path))
     rooms = doc["spaces"]
@@ -202,7 +212,7 @@ def verify_deck(path, doc, summary, images, ledger, est):
         group.setdefault(title, []).append(txt)
     m = est["metrics"]
     require(
-        doc["project"] in pages[0][1] and f"{m['total_m2']:g} ㎡" in pages[0][1],
+        doc["project"] in pages[0][1] and cover(doc,m)[0] in pages[0][1],
         "Cover metrics",
     )
     width = summary["current"]["clearance_mm"]
@@ -258,6 +268,14 @@ def verify_delivery(root, doc, g):
     out = root / "release"
     data = load(out / "summary.json")
     require(data["current"] == current(root), "Summary revision or measures")
+    if data.get("report") or (root/"technical/revision.json").is_file():
+        from revision_report import verify as verify_table
+        record=verify_table(root,doc)
+        require(data["report"]==digest(root/"technical/revision.json"),"Revision report digest mismatch")
+        before=record["previous"]
+        if before:
+            old=data["previous"]
+            require(old and all(old[k]==before[k] for k in ("revision","project_id","walls","rooms","currency","clearance_mm")) and old["estimate"]==before["total"],"Mismatched comparison records")
     old = data["previous"]
     if old:
         require(

@@ -25,8 +25,6 @@ def point(raw, label):
     if not isinstance(raw, list) or len(raw) != 2:
         raise ValueError(f"{label} must be [x,y]")
     p = (num(raw[0], label), num(raw[1], label))
-    if min(p) < 0:
-        raise ValueError(f"{label} uses negative coordinates")
     return p
 
 
@@ -84,7 +82,10 @@ def svg_plan(data, spaces, walls, openings):
         label = html.escape(s["name"])
         out += [f'<polygon points="{pts}" fill="{colors[i%len(colors)]}" fill-opacity=".83" stroke="#fff" stroke-width="30"/>',
                 f'<text x="{cx:g}" y="{-cy:g}" text-anchor="middle" font-size="250" fill="#183735">{label}</text>',
-                f'<text x="{cx:g}" y="{-cy+330:g}" text-anchor="middle" font-size="170" fill="#375351">{s["area_m2"]:.2f} m²</text>']
+                f'<text x="{cx:g}" y="{-cy+330:g}" text-anchor="middle" font-size="170" fill="#375351">轴线 {s["area_m2"]:.2f} m²</text>']
+    for col in data.get("columns",[]):
+        pts=" ".join(f"{x:g},{-y:g}" for x,y in col["polygon"])
+        out.append(f'<polygon points="{pts}" fill="#7B3E26"><title>{html.escape(col["id"])}</title></polygon>')
     by_wall = {}
     for o in openings:
         by_wall.setdefault(o["wall"], []).append((o["offset"], o["offset"] + o["width"]))

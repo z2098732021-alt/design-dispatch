@@ -141,6 +141,9 @@ def concept(source, project):
     entry = d["entrances"][0]
     gate = LineString([entry["a"], entry["b"]])
     available = north.intersection(work).difference(gate)
+    if d.get("survey_faces"):
+        x,y,u,v=Polygon(d["survey_faces"]["shell"]).bounds
+        available=available.intersection(LineString([(x,y1),(u,y1)]))
     segments = [
         list(p.coords) for p in getattr(available, "geoms", [available]) if p.length > 0
     ]
@@ -268,6 +271,11 @@ def compare(source, candidates, seed=None):
     seen = set()
     for label, item in zip("ABCD", order):
         row = concept(source, item["project"])
+        if "divider_study" in source.get("brief",{}):
+            wall=next(w for w in item["project"]["walls"] if w["id"]=="P")
+            opening=next(o for o in item["project"]["openings"] if o["wall"]=="P")
+            dim=int(wall["a"][1]==wall["b"][1])
+            row["organization"]+=f" · {'XY'[dim]} {wall['a'][dim]:g} · 门偏距 {opening['offset']:g}"
         require(row["organization"] not in seen, "Duplicate organization")
         seen.add(row["organization"])
         results[label] = dict(row, source_id=item["id"])

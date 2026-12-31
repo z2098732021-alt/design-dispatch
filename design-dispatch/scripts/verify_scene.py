@@ -89,9 +89,15 @@ def verify(root):
     est=read(root/'studio/estimate.json');m=est['metrics']
     need(m['areas']==areas,"quantity area")
     rows=list(csv.reader((root/'studio/quantities.csv').open(encoding='utf-8-sig')))[1:]
-    need(len(rows)==len(areas)+1 and all(abs(float(row[2])-areas[row[0][2:]])<.0001 for row in rows[:-1]),'bill rows')
+    bill_areas=areas
+    if doc.get("quantity_policy",{}).get("floor")=="net":
+        bill_areas={k:v["net_m2"] for k,v in measured["rooms"].items()}
+    need(len(rows)==len(areas)+1 and all(abs(float(row[2])-bill_areas[row[0][2:]])<.0001 for row in rows[:-1]),'bill rows')
     if m['estimate'] is not None:need(abs(sum(float(row[4]) for row in rows)-m['estimate'])<.005,"sum")
-    need(abs(sum((w['length']*doc['height']/1e6-w['deduct'])*w['faces'] for w in cuts.values())-float(rows[-1][2]))<.0001,"wall allowance")
+    if "quantity_policy" in doc:
+        need(abs(q["bill"][-1]["quantity_m2"]-float(rows[-1][2]))<.0001,"scoped wall allowance")
+    else:
+        need(abs(sum((w['length']*doc['height']/1e6-w['deduct'])*w['faces'] for w in cuts.values())-float(rows[-1][2]))<.0001,"wall allowance")
     lay=read(root/"interiors/layouts.json");best=next(v for v in lay['variants'] if v['id']==lay['selected_variant_id'])
     need(g.get('fixtures')==best['fixtures'],'furniture revision differs')
     need(best['status']!='blocked','selected layout blocked')
@@ -101,6 +107,8 @@ def verify(root):
         need(solution["fixtures"]==g["fixtures"],"Proposed layout replaced")
         fresh=verify_plan(doc,g["fixtures"],solution["clearance_mm"])
         need(fresh["paths"]==best["paths"],"Entrance path differs from reopened model")
+        if "door_swing" in best:
+            need(fresh["door_swing"]==best["door_swing"],"Door opening direction differs")
     if best["status"]=="ok":
         need(all(q["path"].get("checked") and q["path"].get("door_sources") and q["path"]["reachable_fraction"]==1 for q in best["space_reviews"]),"incomplete connectivity")
         need(best["metrics"]["placed_seats"]==sum(x["seats"] for x in doc["spaces"]),"seat count")

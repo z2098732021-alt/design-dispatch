@@ -56,6 +56,8 @@ def drift(root):
 def certified(root):
     changed = drift(root)
     need(not changed, "changed: " + str(changed[:10]))
+    if read(root/"receipt.json").get("revision_report"):
+        need((root/"technical/revision.json").is_file() and (root/"release/summary.json").is_file(),"Missing revision table")
     return verify(root)
 
 
@@ -341,6 +343,10 @@ def build(a):
             need(a.dwg,"Native details require AutoCAD Core Console")
             from detail_sheets import native_check as detail_check
             detail_check(root,doc,a.dwg,a.cache)
+        from revision_report import create as revision_table
+        if a.repair:
+            need("technical/revision.json" not in bad, "修订对照原始依据已改变，请从已验证的上版重新生成")
+        revision_table(root,old if not a.repair else None,old if a.repair else None)
         make(root, old if not a.repair else None, a.office)
         qa = verify(root)
         save(root / "qa.json", qa)
@@ -348,6 +354,7 @@ def build(a):
             root / "receipt.json",
             dict(
                 version=4,
+                revision_report=True,
                 revision=doc["revision"],
                 options=options,
                 tasks=tasks,

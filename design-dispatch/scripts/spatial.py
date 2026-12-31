@@ -280,6 +280,10 @@ def normalize(source, supplement=None):
             where + ": overlapping opening",
         )
         spans[o["wall"]].append((a, b))
+    if "survey_faces" in doc:
+        from intake import check_survey
+        require(isinstance(doc["survey_faces"],dict) and doc["survey_faces"],"Empty survey_faces")
+        check_survey(doc)
     return doc
 
 
@@ -290,9 +294,12 @@ def fixed_index(source):
         "levels": doc["levels"],
         "project_id": doc["project_id"],
     }
-    for key in ("shell", "holes", "coordinate_system"):
+    for key in ("shell", "holes", "coordinate_system","survey_faces","intake","quantity_policy","protected_fields"):
         if key in doc:
             result[key] = doc[key]
+    for key in doc.get("protected_fields",[]):
+        require(key in ("height","style","rates","currency","price_basis","brief","assemblies","column_inventory_complete","rate_sources") and key in doc, "Unsupported protected field")
+        result["protected/"+key]=doc[key]
     for kind in ("columns", "entrances", "walls", "openings", "spaces"):
         for item in doc[kind]:
             if (

@@ -53,9 +53,20 @@ def money(value):
     return float(value.quantize(D("0.01"), rounding=ROUND_HALF_UP))
 
 
+def policy(d):
+    spec=d.get("quantity_policy",dict(floor="axis",paint="all",length="axis"))
+    require(isinstance(spec,dict) and set(spec)=={"floor","paint","length"}
+            and spec["floor"] in ("net","axis") and spec["paint"] in ("all","partitions")
+            and spec["length"] in ("inside","axis"),"Confirm floor, paint and length measurement rules")
+    if spec["length"]=="inside":
+        require(d.get("survey_faces") and spec["paint"]=="partitions","Inside length requires a verified inside survey and partitions only")
+    return spec
+
+
 def ledger(d):
     rooms = {r["id"]: Polygon(r["polygon"]) for r in d["spaces"]}
     m = measure(d)
+    spec=policy(d)
     walls = {}
     h = d["height"]
     for w in d["walls"]:
@@ -84,7 +95,17 @@ def ledger(d):
             for o in d["openings"]
             if o["wall"] == k
         ]
-        gross = length * h / 1e6
+        billed=spec["paint"]=="all" or faces==2
+        paint_length=length
+        if billed and spec["length"]=="inside":
+            face=Polygon(d["survey_faces"]["shell"])
+            extent=axis.intersection(face)
+            require(extent.geom_type=="LineString" and extent.length>0,"Partition outside measured face")
+            paint_length=extent.length
+            from shapely.ops import substring
+            for v in voids:
+                require(face.covers(substring(axis,v["offset_mm"],v["offset_mm"]+v["width_mm"])),"Opening outside measured span")
+        gross = paint_length * h / 1e6
         cut = sum(v["each_m2"] for v in voids)
         net = (gross - cut) * faces
         require(net >= 0, "Excess void area " + k)
@@ -101,8 +122,10 @@ def ledger(d):
             deduction_each_m2=round(cut, 9),
             net_finish_m2=round(net, 6),
             material_code=w.get("material"),
-            formula=f"({length:g} × {h:g} / 1000000 − {cut:g}) × {faces}",
+            formula=f"({paint_length:g} × {h:g} / 1000000 − {cut:g}) × {faces}",
         )
+        if "quantity_policy" in d:
+            walls[k].update(billed=billed,finish_length_mm=paint_length)
     lines = []
 
     def add(k, material, qty, ids, rule):
@@ -128,13 +151,18 @@ def ledger(d):
             and math.isclose(m["rooms"][key]["axis_m2"], qty, abs_tol=0.000001),
             "Axis face not measured",
         )
-        add("F-" + key, r["floor"], round(qty, 6), [key], "axis_area_m2")
+        if spec["floor"]=="net":
+            qty=m["rooms"][key]["net_m2"]
+            require(qty is not None,"Net area not confirmed "+key)
+        add("F-" + key, r["floor"], round(qty, 6), [key], spec["floor"]+"_area_m2")
+    charged={k:v for k,v in walls.items() if v.get("billed",True)}
+    require(charged,"No eligible painted walls")
     add(
         "W-PAINT",
         "paint",
-        round(sum(v["net_finish_m2"] for v in walls.values()), 6),
-        list(walls),
-        "internal_faces_less_full_door_rectangles",
+        round(sum(v["net_finish_m2"] for v in charged.values()), 6),
+        list(charged),
+        "partitions_"+spec["length"]+"_less_full_door_rectangles" if spec["paint"]=="partitions" else "internal_faces_less_full_door_rectangles",
     )
     missing = [r["material"] for r in lines if r["cost"] is None]
     return dict(
@@ -211,6 +239,7 @@ def verify_ledger(root, d):
             )
     require(
         estimate["metrics"]["estimate"] == q["total"]
+        and estimate["metrics"]["paint_m2"]==q["bill"][-1]["quantity_m2"]
         and estimate["metrics"]["currency"] == d["currency"],
         "Estimate total",
     )

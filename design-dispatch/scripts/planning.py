@@ -151,7 +151,7 @@ def verify_plan(doc, fixtures, clearance_mm=None, grid_mm=100):
                 area is not None and area >= required[k]["min_net_m2"], "Net area " + k
             )
             require(
-                all(r[q] == required[k][q] for q in ("use", "seats")),
+                all(r[q] == required[k][q] for q in ("use", "seats")) and ("brief" not in doc.get("protected_fields",[]) or all(r.get(q)==v for q,v in required[k].items())),
                 "Use or seats changed " + k,
             )
     for req in doc.get("requirements", []):
@@ -175,6 +175,15 @@ def verify_plan(doc, fixtures, clearance_mm=None, grid_mm=100):
             f"Room {r['id']}: " + str(result.get("issues") or result["diagnostics"]),
         )
         local[r["id"]] = result["diagnostics"]
+    swing={}
+    for door in doc["openings"]:
+        if door.get("type","door")!="door":continue
+        key=door["id"]
+        sides=[room for room,result in local.items() if key in result["door_ids"]]
+        available=[room for room in sides if key not in local[room]["blocked_swing_ids"]]
+        target=door.get("swing_into")
+        require(available and (target is None or target in available),"No clear door swing side "+key)
+        swing[key]=dict(available=available,blocked=[k for k in sides if k not in available],specified=target)
     free, starts = clear_region(doc, fixtures, clearance)
     require(starts, "No clear exterior entrance")
     chairs = [f for f in fixtures if f["kind"].endswith("_chair")]
@@ -193,6 +202,7 @@ def verify_plan(doc, fixtures, clearance_mm=None, grid_mm=100):
         grid_mm=grid_mm,
         paths=paths,
         local=local,
+        door_swing=swing,
         areas=areas["rooms"],
     )
 
@@ -250,6 +260,27 @@ def solve_fixed(doc, *, methods=("rules", "cp-sat"), clearance_mm=800, time_limi
                 report.update(status="unknown", reason=str(e))
         reports.append(report)
     return reports
+
+
+def divider_choices(brief,bounds):
+    study=brief.get("divider_study")
+    if study is not None:
+        require(set(study)=={"axis","flipped","coordinates_mm","door_offsets_mm"} and
+                study["axis"] in ("x","y") and type(study["flipped"]) is bool,"Invalid divider study")
+        from spatial import finite
+        for k in ("coordinates_mm","door_offsets_mm"):
+            values=study[k]
+            require(isinstance(values,list) and 1<=len(values)<=32 and all(finite(v) for v in values) and len(values)==len(set(values)),"Explicit finite unique values required for "+k)
+        for offset in study["door_offsets_mm"]:
+            for coord in study["coordinates_mm"]:
+                yield study["axis"],study["flipped"],coord,[offset]
+        return
+    for ratio,orient,flip in itertools.product((0.37,0.43,0.32,0.49,0.27,0.55),("x","y"),(False,True)):
+        dim=int(orient=="y")
+        lo,hi=bounds[dim],bounds[dim+2]
+        position=lo+round((hi-lo)*(1-ratio if flip else ratio)/50)*50
+        other=bounds[3-dim]-bounds[1-dim]
+        yield orient,flip,position,[round((other-brief["door_mm"])*p/50)*50 for p in (.25,.66,.50,.82)]
 
 
 def partitions(doc):
@@ -332,12 +363,9 @@ def partitions(doc):
         offset=min(axis.project(Point(c)) for c in entry.coords),
     )
     pillars = union_all([Polygon(c["polygon"]) for c in doc["columns"]])
-    for ratio, orient, flip in itertools.product(
-        (0.37, 0.43, 0.32, 0.49, 0.27, 0.55), ("x", "y"), (False, True)
-    ):
+    for orient,flip,position,offsets in divider_choices(b,shell.bounds):
         dim = 0 if orient == "x" else 1
         lo, hi = (x0, x1) if dim == 0 else (y0, y1)
-        position = lo + round((hi - lo) * (1 - ratio if flip else ratio) / 50) * 50
         if position <= lo or position >= hi:
             continue
         if dim == 0:
@@ -383,9 +411,8 @@ def partitions(doc):
         area = measure(candidate)
         if any(q["status"] != "met" for q in area["checks"]):
             continue
-        for pos in (0.25, 0.66, 0.50, 0.82):
+        for offset in offsets:
             width = b["door_mm"]
-            offset = round((divider.length - width) * pos / 50) * 50
             if offset < 200 or offset + width > divider.length - 200:
                 continue
             internal = dict(
@@ -438,7 +465,7 @@ def plan(source, *, count=3, time_limit=15, methods=("rules", "cp-sat")):
         if time_limit <= 0:
             return report("timeout", "No time budget")
         for orient, flip, position, offset, proposal in stream:
-            organization = (orient, flip)
+            organization = (orient, flip, position, offset) if "divider_study" in doc["brief"] else (orient, flip)
             if organization in seen:
                 continue
             remaining = time_limit - (time.monotonic() - start)

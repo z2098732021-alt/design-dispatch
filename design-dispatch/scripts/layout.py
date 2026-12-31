@@ -347,6 +347,11 @@ def verify_room(doc, space_id, fixtures, *, clearance_mm=800, grid_mm=100):
         }
     if errors:
         diagnostics["opening_warnings"] = errors
+    restricted = [door["id"] for door in doors if any(door["apron"].intersection(c).area>1 for c in columns)]
+    diagnostics["blocked_swing_ids"] = restricted
+    for op in doc.get("openings", []):
+        if op.get("swing_into")==space_id and op["id"] in restricted:
+            issues.append("column_in_door_approach:"+op["id"])
     if not doors:
         return {
             "status": "insufficient_data",

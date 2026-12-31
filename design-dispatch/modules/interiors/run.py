@@ -245,12 +245,16 @@ def evaluate(data, label, choices):
 def svg(data, variant):
     all_points=[p for s in data["spaces"] for p in s["polygon"]]
     x0,y0,x1,y1=bounds(all_points)
-    pad=400
+    pad=610
     width=x1-x0+2*pad; height=y1-y0+2*pad
     def xx(x): return x-x0+pad
     def yy(y): return y1-y+pad
     lines=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" role="img" aria-label="{html.escape(variant["id"])} 平面布置图">',
            '<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#243344}.room{fill:#f6f2e9;stroke:#344657;stroke-width:28}.desk{fill:#c5a77f;stroke:#806b55;stroke-width:14}.chair{fill:#8da9b4;stroke:#456071;stroke-width:12}.door{fill:#4faf84;fill-opacity:.26;stroke:#298461;stroke-width:12;stroke-dasharray:65 35}.label{font-size:165px;font-weight:bold}.item{font-size:110px}.small{font-size:100px}</style>']
+    survey=data.get("survey_faces")
+    if survey:
+        sx,sy,ex,ey=bounds(survey["shell"])
+        lines.append(f'<text class="label" x="{pad}" y="310">室内外框 {ex-sx:g} × {ey-sy:g} mm　/　{html.escape(data["revision"])}</text>')
     for s in data["spaces"]:
         points=" ".join(f'{xx(p[0]):.0f},{yy(p[1]):.0f}' for p in s["polygon"])
         lines.append(f'<polygon class="room" points="{points}"/>')
@@ -262,6 +266,18 @@ def svg(data, variant):
     for c in data.get("columns",[]):
         pts=" ".join(f"{xx(x):.0f},{yy(y):.0f}" for x,y in c["polygon"])
         lines.append(f'<polygon points="{pts}" fill="#243344"/>')
+        cx,cy,ux,uy=bounds(c["polygon"])
+        lines.append(f'<text class="item" text-anchor="middle" style="fill:#fff" x="{xx((cx+ux)/2):.0f}" y="{yy((cy+uy)/2)+34:.0f}">{html.escape(c["id"])}</text>')
+    if survey:
+        for wall in data["walls"]:
+            if wall.get("locked"):continue
+            j=int(wall['a'][0]!=wall['b'][0])
+            p=wall["a"]
+            label=html.escape(wall["id"])+f'　{"XY"[j]} = {p[j]:g} mm'
+            left=xx(wall["b"][0])-200 if j else xx(p[0])-200
+            lines.append(f'<text class="item" text-anchor="end" x="{left:g}" y="{yy(wall["b"][1])+170:g}">{label}</text>')
+        op="　".join(f"{html.escape(o['id'])}　{o['width']:g} × {o['height']:g}" for o in data['openings'])
+        lines.append(f'<text class="item" x="{pad}" y="{height-300:g}">{op} mm</text>')
     for points in variant.get("paths",{}).values():
         pts=" ".join(f"{xx(x):.0f},{yy(y):.0f}" for x,y in points)
         lines.append(f'<polyline points="{pts}" fill="none" stroke="#be522c" stroke-width="22" opacity=".72"/>')
@@ -302,7 +318,7 @@ def main():
                                           basis="entrance_to_seat",width_mm=solution["clearance_mm"]),issues=[]))
         seats=sum(r["seats"] for r in data["spaces"])
         best=dict(id="逐席通路复验 · "+solution["method"],score=100,status="ok",fixtures=items,issues=[],space_reviews=reviews,
-                  paths=proof["paths"],metrics=dict(fixture_count=len(items),placed_seats=seats,requested_seats=seats,error_count=0,review_count=0))
+                  paths=proof["paths"],door_swing=proof["door_swing"],metrics=dict(fixture_count=len(items),placed_seats=seats,requested_seats=seats,error_count=0,review_count=0))
         variants=[best]
     else:
         best=max(variants,key=lambda v:(v["status"]!="blocked",v["score"],v["id"]))
