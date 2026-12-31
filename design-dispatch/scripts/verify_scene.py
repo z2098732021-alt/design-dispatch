@@ -34,9 +34,9 @@ def obj(path):
             if name.startswith("floor_"):
                 k=name[6:];floors[k]=floors.get(k,0)+Polygon([p[:2] for p in pts]).area/1e6
     return floors,verts
-def verify(root):
+def verify(root,candidate=False):
     doc=read(root/"input.json");areas,cuts=validate(doc);issues=[];notes=[]
-    for name in ("architecture","interiors","authoring","studio"):
+    for name in (() if candidate else ("architecture","interiors","authoring","studio")):
         f=root/name;report=read(f/"report.json")
         need(report['revision']==doc['revision'],name+' revision mismatch')
         need(report['status'] in ("ok","review","blocked"),name+" status")
@@ -58,8 +58,16 @@ def verify(root):
         for check in measured["checks"]:
             if check["status"]!="met":issues.append({"area_requirement":check})
         notes.extend({"measurement":n} for n in measured["unresolved"])
-    ar=read(root/'architecture/report.json')['metrics']
-    need(abs(ar["area_m2"]-sum(areas.values()))<0.01,"architecture area")
+    if not candidate:
+        ar=read(root/'architecture/report.json')['metrics']
+        need(abs(ar["area_m2"]-sum(areas.values()))<0.01,"architecture area")
+    else:
+        inspection=read(root/"architecture/checks.json")
+        need(inspection["revision"]==doc["revision"],"Architecture revision")
+        metrics={c["id"]:c["actual"] for c in inspection["checks"]}
+        need(all(abs(metrics["space:"+k+":area"]-a)<.001 for k,a in areas.items()),"Architectural schedule")
+        need(metrics["total:seats"]==sum(r["seats"] for r in doc["spaces"]),"Architecture seats")
+        need(all(r["status"]=="met" for r in inspection["requirements"]),"Unresolved architectural requirement")
     cad=root/"authoring";g=read(cad/'geometry.json')
     poly=dxf(cad/'plan.dxf');floor,verts=obj(cad/'model.obj')
     need(len(poly)==len(areas)==len(floor)==len(g['spaces']),"space count")
@@ -88,7 +96,8 @@ def verify(root):
         if q["missing_rates"]:issues.append({"missing_price_evidence":q["missing_rates"]})
     est=read(root/'studio/estimate.json');m=est['metrics']
     need(m['areas']==areas,"quantity area")
-    rows=list(csv.reader((root/'studio/quantities.csv').open(encoding='utf-8-sig')))[1:]
+    with (root/'studio/quantities.csv').open(encoding='utf-8-sig',newline='') as stream:
+        rows=list(csv.reader(stream))[1:]
     bill_areas=areas
     if doc.get("quantity_policy",{}).get("floor")=="net":
         bill_areas={k:v["net_m2"] for k,v in measured["rooms"].items()}

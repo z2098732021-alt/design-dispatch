@@ -25,6 +25,10 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
 
+## 4.9 跨环境交付复验
+
+[交付包复验与换机](design-dispatch/references/handoff.md) 直接复验候选 ZIP、重建核心几何并追溯上版。按本机工具重开原生图纸、模型与汇报，明确区分缺软件和核验通过。
+
 ## 4.8 实测边界与改稿算量
 
 [量测边界与改稿对照](design-dispatch/references/intake.md) 保留室内可用边界、从墙面推导轴线，按指定墙位及门位比选。净地面、隔墙涂饰、逐席路线和费用变化可回查。

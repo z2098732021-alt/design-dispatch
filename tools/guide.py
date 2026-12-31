@@ -47,6 +47,7 @@ chapters.append(("改稿与专业扩展","references/sync.md"))
 chapters.append(("墙面展开与取价复核","references/detailing.md"))
 chapters.append(("表现与汇报","references/presentation.md"))
 chapters.append(("量测边界与改稿对照","references/intake.md"))
+chapters.append(("交付包复验与换机","references/handoff.md"))
 index = {p: f"#c{i:02d}" for i, (_, p) in enumerate(chapters, 1)}
 nav = ""
 body = ""

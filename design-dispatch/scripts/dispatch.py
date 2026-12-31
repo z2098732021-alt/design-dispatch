@@ -423,6 +423,8 @@ def pack(root, dest, state=None):
     proof = dict(
         revision=qa["revision"],
         scope="Candidate files only. External evidence and logs excluded.",
+        options=read(root/"receipt.json")["options"],
+        workflow_bound=initial is not None,
         files={n: expected[n] for n in names},
     )
     need(

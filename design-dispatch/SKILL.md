@@ -33,6 +33,8 @@ description: Environmental design studio workflow for architecture, interiors, l
 
 ## 4 制作与交付
 
+[交付包复验与换机](references/handoff.md) 接收 ZIP 时先核外部摘要和内容，再与上版对照并按接收机能力重开原生成果。保留原审批与证据，重新确认本机工具和权限。
+
 [量测边界与改稿对照](references/intake.md) 先确认内面或轴线、计量范围和改稿保护项。用实际动线比较候选，重开修订表复算分项差额。
 
 [表现与汇报](references/presentation.md) 先按委托声明必交路径。需要室内视角时重开模型，核实墙柱、家具、机位。最终 PPT 由 OfficeCLI 制作、组装和保存，逐页核对修订、面积、图片和计价。

@@ -1,0 +1,41 @@
+name: Lite cross-runner handoff
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and install a fresh Lite release, then package R1
+        run: python -B -X utf8 tools/test_handoff_ci.py produce transfer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-r1-transfer
+          path: transfer/
+          if-no-files-found: error
+
+  receive:
+    needs: produce
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: synthetic-r1-transfer
+          path: transfer
+      - name: Install independently, validate R1 and rebuild R2
+        shell: pwsh
+        run: python -B -X utf8 tools/test_handoff_ci.py receive transfer

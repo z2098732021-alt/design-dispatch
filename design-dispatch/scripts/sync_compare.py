@@ -92,6 +92,7 @@ def evidence(d):
         result.update(
             access="verified",
             clearance_mm=v["clearance_mm"],
+            door_swing=v["door_swing"],
             path_lengths_m={
                 k: round(LineString(path).length / 1000, 4)
                 for k, path in v["paths"].items()
