@@ -1,6 +1,6 @@
 """Blender background only. Load generated model, add editable test fit, render low cutaway."""
 from pathlib import Path
-import sys,json,math,bpy
+import sys,json,math,bpy,hashlib
 from mathutils import Vector
 args=sys.argv[sys.argv.index('--')+1:]
 base=Path(args[0]); out=base/'release'
@@ -69,7 +69,7 @@ for f in chosen['fixtures']:
             part('pedestal',0,0,225,62,62,395,coal,22)
             for i in range(5):
                 theta=i*math.tau/5
-                ob=part("foot",math.cos(theta)*107,math.sin(theta)*107,33,235,32,55,coal,12);ob.rotation_euler[2]=theta
+                ob=part("foot",math.cos(theta)*107,math.sin(theta)*107,27.5,235,32,55,coal,12);ob.rotation_euler[2]=theta
         else:
             for i in [-1,1]:
                 for j in [-1,1]:part("leg",i*w*.31,j*d*.31,204,37,37,408,wood,7)
@@ -81,10 +81,10 @@ for f in chosen['fixtures']:
             dx=-vx*140;dy=-vy*140
             part('stand',dx,dy,831,38,38,160,coal)
             part('display',dx,dy,1040,32 if vx else 510,32 if vy else 510,310,coal,11)
-            part('keys',vx*96,vy*96,764,136 if vx else 366,136 if vy else 366,12,ivory,5)
+            part('keys',vx*96,vy*96,762,136 if vx else 366,136 if vy else 366,12,ivory,5)
         else:
-            part('sample',0,0,767,290,202,17,felt,4)
-            part('swatch',34,0,783,240,175,11,ivory,3)
+            part('sample',0,0,764.5,290,202,17,felt,4)
+            part('swatch',34,0,778.5,240,175,11,ivory,3)
 def look(o,target):o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler()
 bpy.ops.object.camera_add(location=(cx+span*.32,cy-depth*1.8,span*1.42));cam=bpy.context.object;scene.camera=cam;cam.data.type="ORTHO";cam.data.clip_end=500000;cam.data.ortho_scale=max(span*1.38,depth*2.1);look(cam,(cx,cy,300))
 bpy.ops.object.light_add(type="SUN",location=(cx-5000,cy-6000,11000));sun=bpy.context.object;sun.data.energy=2.45;sun.data.angle=.21;look(sun,(cx,cy,0))
@@ -98,4 +98,6 @@ bpy.ops.render.render(write_still=True)
 bpy.ops.wm.open_mainfile(filepath=str(out/"studio.blend"))
 names={o.get('fixture') for o in bpy.context.scene.objects if o.get('fixture')}
 if names!={o["id"] for o in chosen["fixtures"]}:raise ValueError("furniture readback")
-(out/'blender-readback.json').write_text(json.dumps(dict(revision=bpy.context.scene['revision'],fixtures=sorted(names),version=bpy.app.version_string,objects=len(bpy.context.scene.objects))),encoding='utf8')
+(out/'blender-readback.json').write_text(json.dumps(dict(revision=bpy.context.scene['revision'],fixtures=sorted(names),version=bpy.app.version_string,objects=len(bpy.context.scene.objects),
+    image_sha256=hashlib.sha256((out/'axon.png').read_bytes()).hexdigest(),
+    model_sha256=hashlib.sha256((out/'studio.blend').read_bytes()).hexdigest())),encoding='utf8')

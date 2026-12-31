@@ -14,6 +14,7 @@ from exchange import bridge
 
 sys.path.insert(0, str(M / "release"))
 from run import make
+from delivery import required_files
 
 JOBS = ("studio", "architecture", "authoring", "interiors")
 
@@ -200,12 +201,18 @@ def build(a):
     else:
         need(not a.repair and not a.move, "Missing --previous")
     doc = read(src)
+    need(not a.perspective or a.blender, "室内视角需要 Blender，请指定 --blender 或 --profile")
+    need(not a.native_details or a.dwg, "原生详图需要 AutoCAD Core Console")
+    specs = required_files(doc)
+    missing = [name for name, option in specs.items() if option and not getattr(a, option)]
+    need(not missing, "必交成果缺少工具或选项 " + ", ".join(missing))
     if a.move:
         need(src == old / "input.json", "Move requires previous input.json")
         doc = move(doc, a.move[0], int(a.move[1]))
     if old and not a.repair:
         older = read(old / "input.json")
         check_fixed(older,doc)
+        need(set(required_files(older)) <= set(specs), "新修订不能省略原委托的必交成果")
         need(
             doc.get("project_id") == older.get("project_id")
             and doc["project"] == older["project"]
@@ -247,7 +254,7 @@ def build(a):
         "Resolve design decisions before execution",
     )
     out.parent.mkdir(parents=True, exist_ok=True)
-    options = [k for k in ["omni", "dwg", "blender", "sdk", "office","native_details"] if getattr(a, k)]
+    options = [k for k in ["omni", "dwg", "blender", "sdk", "office","native_details","perspective"] if getattr(a, k)]
     with tempfile.TemporaryDirectory(dir=out.parent, prefix="dd4-") as work:
         root = Path(work) / "candidate"
         root.mkdir()
@@ -314,6 +321,13 @@ def build(a):
                 ],
                 timeout=1200,
             )
+            if a.perspective:
+                run(
+                    [a.blender, "--background", "--factory-startup", "--disable-autoexec",
+                     root / "release/studio.blend", "--python-exit-code", "1", "--python",
+                     M / "release/perspective.py", "--", root],
+                    timeout=1200,
+                )
         package=root/"exchange"
         package.mkdir()
         normalized=normalize(doc)
@@ -394,8 +408,11 @@ def pack(root, dest, state=None):
             "authoring/dwg-readback.json",
             "authoring/skp-readback.json",
             "release/blender-readback.json",
+            "release/interior-readback.json",
+            "release/summary.json",
         }
     )
+    need(set(required_files(read(root / "input.json"))) <= set(names), "部分必交成果未加入候选包")
     proof = dict(
         revision=qa["revision"],
         scope="Candidate files only. External evidence and logs excluded.",
@@ -451,6 +468,7 @@ def main():
     b.add_argument("--repair", action="store_true")
     b.add_argument("--cache",type=Path)
     b.add_argument("--native-details",action="store_true")
+    b.add_argument("--perspective",action="store_true")
     v = sub.add_parser("verify")
     v.add_argument("root", type=Path)
     z = sub.add_parser("pack")

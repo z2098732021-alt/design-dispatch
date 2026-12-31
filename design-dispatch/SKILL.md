@@ -33,6 +33,8 @@ description: Environmental design studio workflow for architecture, interiors, l
 
 ## 4 制作与交付
 
+[表现与汇报](references/presentation.md) 先按委托声明必交路径。需要室内视角时重开模型，核实墙柱、家具、机位。最终 PPT 由 OfficeCLI 制作、组装和保存，逐页核对修订、面积、图片和计价。
+
 [墙面展开与取价复核](references/detailing.md) 在出图后按构件核对洞口扣减、轴线与净面积的适用范围，检查分层总厚、取价依据和单位。未给定的价格与构造分别留缺，禁止作为完整工程报价。
 
 [改稿与专业扩展](references/sync.md) 正式生产前先比对本次所有受管副本。合并无歧义且在授权内的调整，出现冲突只提交差异，不按时间覆盖。每个输出有唯一写入方，按原生重开结果报告能力。

@@ -45,6 +45,7 @@ chapters.append(("从底图规划","references/planning.md"))
 chapters.append(("方案比较与匿名评阅","references/concepts.md"))
 chapters.append(("改稿与专业扩展","references/sync.md"))
 chapters.append(("墙面展开与取价复核","references/detailing.md"))
+chapters.append(("表现与汇报","references/presentation.md"))
 index = {p: f"#c{i:02d}" for i, (_, p) in enumerate(chapters, 1)}
 nav = ""
 body = ""

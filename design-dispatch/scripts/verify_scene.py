@@ -110,7 +110,10 @@ def verify(root):
     if (rel/"studio.blend").exists():
         b=read(rel/"blender-readback.json")
         need(b['revision']==doc['revision'] and b['fixtures']==sorted(f['id'] for f in best['fixtures']),"Blender fixtures")
-    if (rel/'presentation.pptx').exists():
+    if (rel/'summary.json').exists() or (rel/'interior.png').exists() or 'required_outputs' in doc:
+        from delivery import verify_delivery
+        verify_delivery(root,doc,g)
+    elif (rel/'presentation.pptx').exists():
         with zipfile.ZipFile(rel/'presentation.pptx') as z:
             need(z.testzip() is None,"PPTX CRC")
             texts=[e.text or '' for item in z.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',item) for e in ET.fromstring(z.read(item)).iter() if e.tag.endswith('}t')]

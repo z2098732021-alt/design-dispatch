@@ -25,6 +25,10 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
 
+## 4.7 室内视角与交付核验
+
+[表现与汇报](design-dispatch/references/presentation.md) 可从剖轴测场景复原全高室内视角，按同一修订生成 OfficeCLI 汇报、比较净面积并回读图片与清单。按委托声明的必交文件检查缺项。
+
 ## 4.6 构造与计量
 
 [墙面展开与取价复核](design-dispatch/references/detailing.md) 生成墙体展开 DXF、分层剖面和逐洞口算量，选配 DWG 重开。单价缺少来源时保留缺项，复核清单、计算式和汇报总价。
