@@ -68,7 +68,7 @@ def load_lock(path: Path) -> dict:
         r"4\.[0-9]+", lock.get("profile", "")
     ):
         fail("Unsupported lock format or profile")
-    blobs = [lock["runtime"], *lock["wheels"], *lock["supplemental_licenses"]]
+    blobs = [lock["runtime"], *lock["wheels"], *lock["supplemental_licenses"], *lock.get("extensions",[])]
     if len(lock["wheels"]) != len({entry["filename"] for entry in lock["wheels"]}):
         fail("Duplicate wheel filename")
     for entry in blobs:
@@ -142,7 +142,7 @@ def cache_blob(cache: Path, entry: dict, seed_dirs: list[Path], fetch: bool) -> 
 
 
 def blob_entries(lock: dict) -> list[dict]:
-    return [lock["runtime"], *lock["wheels"], *lock["supplemental_licenses"]]
+    return [lock["runtime"], *lock["wheels"], *lock["supplemental_licenses"], *lock.get("extensions",[])]
 
 
 def read_source(source: Path) -> tuple[dict, dict[str, bytes]]:
@@ -231,6 +231,12 @@ def build_payload(
     base_manifest, payload = read_source(source)
     if json.loads(payload["win64-lock.json"]) != lock:
         fail("Use the lock supplied with this exact Lite source")
+    if lock.get("extensions")!=json.loads(payload["design-dispatch/assets/extensions.json"]):fail("Adapter lock differs")
+    for item in lock["extensions"]:
+        if item["filename"] not in {"acad_sync.py","skp_sync.py","blender_sync.py"}:fail("Unknown extension")
+        data=(cache/item["sha256"]).read_bytes()
+        if sha(data)!=item["sha256"]:fail("Extension changed")
+        payload["design-dispatch/extensions/"+item["filename"]]=data
     runtime = zip_files(cache / lock["runtime"]["sha256"], lock["runtime"]["members"])
     if (
         runtime.get("python313._pth") is None

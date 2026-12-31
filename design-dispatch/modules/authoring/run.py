@@ -125,7 +125,7 @@ def make_geometry(data):
         for o in w['openings']:
             start=o['offset']; end=start+o['width']
             if start > cursor+1e-7:
-                boxes.append({'id':f"{w['id']}_wall_{len(boxes)}",'kind':'wall','wall':w['id'],'polygon':rect(offset_pt(a,ux,uy,cursor),offset_pt(a,ux,uy,start),w['thickness']/2),'z0':0,'z1':height})
+                boxes.append({'id':f"{w['id']}_wall_before_{o['id']}",'kind':'wall','wall':w['id'],'polygon':rect(offset_pt(a,ux,uy,cursor),offset_pt(a,ux,uy,start),w['thickness']/2),'z0':0,'z1':height})
             opoly=rect(offset_pt(a,ux,uy,start),offset_pt(a,ux,uy,end),w['thickness']/2)
             if o['sill'] > 0:
                 boxes.append({'id':f"{o['id']}_sill",'kind':'sill','wall':w['id'],'polygon':opoly,'z0':0,'z1':o['sill']})
@@ -134,7 +134,7 @@ def make_geometry(data):
             o['a']=offset_pt(a,ux,uy,start);o['b']=offset_pt(a,ux,uy,end)
             cursor=end
         if cursor < w['length']-1e-7:
-            boxes.append({'id':f"{w['id']}_wall_{len(boxes)}",'kind':'wall','wall':w['id'],'polygon':rect(offset_pt(a,ux,uy,cursor),b,w['thickness']/2),'z0':0,'z1':height})
+            boxes.append({'id':f"{w['id']}_wall_end",'kind':'wall','wall':w['id'],'polygon':rect(offset_pt(a,ux,uy,cursor),b,w['thickness']/2),'z0':0,'z1':height})
     for c in data.get("columns",[]):
         polygon=[pt(p,"column "+c["id"]) for p in c["polygon"]]
         polygon_valid(polygon,c["id"])

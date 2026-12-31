@@ -314,6 +314,7 @@ def export_dxf(doc, path):
                 "name": level["name"],
                 "height": level["height"],
                 "project_id": data["project_id"],
+                "sync_base":doc.get("_sync_base"),
                 "project": data["project"],
             },
         )
@@ -501,6 +502,7 @@ def read_dxf(path, *, layer_map=None, unit_scale_to_mm=None):
                 result["levels"][key] = {
                     "id": key,
                     "name": tags.get("name"),
+                    "sync_base":tags.get("sync_base"),
                     "origin": [float(pos.x) * factor, float(pos.y) * factor],
                     "elevation": float(pos.z) * factor,
                     "height": float(tags["height"]) * factor

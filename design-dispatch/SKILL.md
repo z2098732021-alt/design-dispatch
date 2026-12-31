@@ -33,6 +33,8 @@ description: Environmental design studio workflow for architecture, interiors, l
 
 ## 4 制作与交付
 
+[改稿与专业扩展](references/sync.md) 正式生产前先比对本次所有受管副本。合并无歧义且在授权内的调整，出现冲突只提交差异，不按时间覆盖。每个输出有唯一写入方，按原生重开结果报告能力。
+
 [方案比较与匿名评阅](references/concepts.md) 在 design 运行时，用同一底图生成至少两个不同分区。回读净面积和全席通路，按场地与案例比较取舍。审阅页、修订和选定方案一起留证，匿名评阅时单独保管对应表。
 
 [从底图规划](references/planning.md) 已分区用 fit，未分区的两室办公场地用 plan，按硬约束和入口至座位的真实通路验收。明确报告已证无解的适用范围、超时及资料缺项。

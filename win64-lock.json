@@ -169,5 +169,25 @@
       "destination": "ifcopenshell/upstream/COPYING.LESSER"
     }
   ],
-  "notice": "For authorized local preparation only. Redistribution rights for bundled native components require separate review."
+  "notice": "For authorized local preparation only. Redistribution rights for bundled native components require separate review.",
+  "extensions": [
+    {
+      "format": "dwg",
+      "filename": "acad_sync.py",
+      "sha256": "f15570dde24a4b0b7dd700e80c81327d018b6073c9080edbc7d642447eb9f7a9",
+      "url": "https://raw.githubusercontent.com/z2098732021-alt/design-dispatch/v4.5.0/professional/acad_sync.py"
+    },
+    {
+      "format": "skp",
+      "filename": "skp_sync.py",
+      "sha256": "8a24130e6aa479f89746033df4c3226455eefe82ace73e4c755b29b93b84ae3c",
+      "url": "https://raw.githubusercontent.com/z2098732021-alt/design-dispatch/v4.5.0/professional/skp_sync.py"
+    },
+    {
+      "format": "blend",
+      "filename": "blender_sync.py",
+      "sha256": "9ccbd561c9338b781e30e20d69a8b7a7deabb9a360babb5cfa8e2575f24ddd00",
+      "url": "https://raw.githubusercontent.com/z2098732021-alt/design-dispatch/v4.5.0/professional/blender_sync.py"
+    }
+  ]
 }

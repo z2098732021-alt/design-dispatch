@@ -25,6 +25,10 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
 
+## 4.5 跨软件改稿
+
+[改稿与专业扩展](design-dispatch/references/sync.md) 以已确认版本比对 DXF、IFC 和可选的 DWG、SKP、BLEND 改动，复算隔墙、门、面积和通路。支持保留原件的局部更新和多来源冲突复核。
+
 ## 4.4 设计方案
 
 [方案比较与匿名评阅](design-dispatch/references/concepts.md) 复核同一底图下的不同分区，生成同尺度平面、剖轴测、真实路线和灯位建议。另附庭院、展厅、商店的共用几何验例。

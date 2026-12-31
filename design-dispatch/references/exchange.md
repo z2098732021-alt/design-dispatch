@@ -31,7 +31,7 @@ exchange.py inspect exchange-R2/project.ifc
 
 ## 断网首次安装
 
-Lite 发行包附准备工具和固定依赖清单。准备机用 CPython 3.12 或 3.13。先核对发行包 SHA256，解压到新目录。在其根目录运行以下命令。缓存和输出都放在包外。fetch 从 python.org、PyPI 和 IfcOpenShell 上游取得指定文件并逐项核对哈希。build 可以断网执行，拒绝错误缓存、混版或多余文件。
+Lite 发行包附准备工具和固定依赖清单。准备机用 CPython 3.12 或 3.13。先核对发行包 SHA256，解压到新目录。在其根目录运行以下命令。缓存和输出都放在包外。fetch 从 python.org、PyPI、IfcOpenShell 上游和本仓库指定标签取得运行库、许可和专业扩展并逐项核对哈希。build 可以断网执行，拒绝错误缓存、混版或多余文件。
 
 ~~~text
 python -B -X utf8 prepare_offline.py fetch --lock win64-lock.json --cache ../dd-cache
