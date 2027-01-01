@@ -1,6 +1,6 @@
-"""Check the published 4.0.0 Studio32 inputs against two fresh revisions.
+"""Check the published 0.4.0 Studio32 inputs against two fresh revisions.
 
-The hashes were read from Design-Dispatch-4.0-Lite.zip. Only temporary
+The hashes were read from Design-Dispatch-0.4.0-Lite.zip. Only temporary
 directories are written. Costs are checked from independent quantities and
 the sample unit rates, rather than copied from generated estimate files.
 """
@@ -60,7 +60,7 @@ def main() -> None:
         assert second["metrics"]["estimate"] - first["metrics"]["estimate"] == 200.0
         assert json.loads((r2 / "input.json").read_bytes()) == json.loads(R2_SOURCE.read_bytes())
         assert run("verify", r2)["metrics"] == second["metrics"]
-    print("PASS published v4.0.0 Studio32 R1/R2 input, quantities and sample costs")
+    print("PASS published v0.4.0 Studio32 R1/R2 input, quantities and sample costs")
 
 
 if __name__ == "__main__":

@@ -36,4 +36,4 @@
 - [UK BIM Framework · Guidance Part C, Edition 1](https://www.ukbimframework.org/wp-content/uploads/2020/09/Guidance-Part-C_Facilitating-the-common-data-environment-workflow-and-technical-solutions_Edition-1.pdf) · 印刷页 11–12、21。借鉴信息状态、元数据和允许用途的做法。修订号、任务状态和文件摘要是本工作流的实现选择。
 - 项目内依据包括 Orca 八岗位与预设依赖、已有环境设计专业检查表、连续三维汇报工具、grill-me 逐项访谈方法。沿用用户指定的 OfficeCLI 制作约定。外部指南不替代中国当地规范、课程任务书或正式专业审查。
 
-4.0 新增[批量派单与联动生产](pipeline.md)，可直接运行办公概念方案样例。详见[同类项目与集成选择](integrations.md)。
+0.4.0 新增[批量派单与联动生产](pipeline.md)，可直接运行办公概念方案样例。详见[同类项目与集成选择](integrations.md)。
