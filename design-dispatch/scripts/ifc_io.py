@@ -172,7 +172,7 @@ def export_ifc(doc, path):
         None,
     )
     app = f.createIfcApplication(
-        owner.TheOrganization, "4.2", "Design Dispatch IFC exchange", "DD-IFC"
+        owner.TheOrganization, "0.4.2", "Design Dispatch IFC exchange", "DD-IFC"
     )
     history = f.createIfcOwnerHistory(owner, app, None, "ADDED", None, None, None, 0)
     length = f.createIfcSIUnit(None, "LENGTHUNIT", "MILLI", "METRE")

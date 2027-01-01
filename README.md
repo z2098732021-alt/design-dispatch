@@ -25,35 +25,35 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
 
-## 4.8 实测边界与改稿算量
+## 0.4.8 实测边界与改稿算量
 
 [量测边界与改稿对照](design-dispatch/references/intake.md) 保留室内可用边界、从墙面推导轴线，按指定墙位及门位比选。净地面、隔墙涂饰、逐席路线和费用变化可回查。
 
-## 4.7 室内视角与交付核验
+## 0.4.7 室内视角与交付核验
 
 [表现与汇报](design-dispatch/references/presentation.md) 可从剖轴测场景复原全高室内视角，按同一修订生成 OfficeCLI 汇报、比较净面积并回读图片与清单。按委托声明的必交文件检查缺项。
 
-## 4.6 构造与计量
+## 0.4.6 构造与计量
 
 [墙面展开与取价复核](design-dispatch/references/detailing.md) 生成墙体展开 DXF、分层剖面和逐洞口算量，选配 DWG 重开。单价缺少来源时保留缺项，复核清单、计算式和汇报总价。
 
-## 4.5 跨软件改稿
+## 0.4.5 跨软件改稿
 
 [改稿与专业扩展](design-dispatch/references/sync.md) 以已确认版本比对 DXF、IFC 和可选的 DWG、SKP、BLEND 改动，复算隔墙、门、面积和通路。支持保留原件的局部更新和多来源冲突复核。
 
-## 4.4 设计方案
+## 0.4.4 设计方案
 
 [方案比较与匿名评阅](design-dispatch/references/concepts.md) 复核同一底图下的不同分区，生成同尺度平面、剖轴测、真实路线和灯位建议。另附庭院、展厅、商店的共用几何验例。
 
-## 4.3 家具与空间规划
+## 0.4.3 家具与空间规划
 
 [从底图规划](design-dispatch/references/planning.md) 可比较已有布局、规则搜索与 CP-SAT。用[未分区样例](design-dispatch/assets/office-shell.json)生成两个房间、隔墙和门，复核入口至每一席的连续通路。当前自动分区限矩形单层、单入口和两个房间。
 
-## 4.2 项目几何与交换
+## 0.4.2 项目几何与交换
 
 [测量与交换命令](design-dispatch/references/exchange.md) 可以读入 DXF 外壳、柱和入口，从通用设计表建立生产数据，独立复算分区、墙内和扣柱面积。新项目以毫米为单位，楼层和构件具有稳定编号。IFC4 和可编辑 DXF 输出后均重开，对照几何实体、洞口、材料和构件映射。
 
-## 4.1 审阅和协作
+## 0.4.1 审阅和协作
 
 [停点与改稿示例](design-dispatch/references/checkpoints.md) · [自动回归与版本记录](design-dispatch/references/validation.md)
 
