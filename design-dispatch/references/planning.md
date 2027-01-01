@@ -32,4 +32,4 @@ office-shell.json 为合成任务书。初始只给矩形外壳、结构柱和�
 |insufficient_data|数据不足、几何类型或用途超出本模块范围|
 |unknown|搜索截断、候选耗尽但无法证明连续空间无解，或仍需核实通路|
 
-联动流程沿用 4.0 Studio32 固定输入以保持回归可比。需要新的求解逻辑时明确调用 fit 或 plan。新版分区结果附 layout_solution，出图模块据此重新检查并使用同一布置。面积表中的闭合轴线面积与实际扣柱净面积分别读取 studio/quantities.csv 和 exchange/areas.json。
+联动流程沿用 0.4.0 Studio32 固定输入以保持回归可比。需要新的求解逻辑时明确调用 fit 或 plan。新版分区结果附 layout_solution，出图模块据此重新检查并使用同一布置。面积表中的闭合轴线面积与实际扣柱净面积分别读取 studio/quantities.csv 和 exchange/areas.json。
