@@ -3,7 +3,7 @@ name: design-dispatch
 description: Environmental design studio workflow for architecture, interiors, landscape and exhibits. 环境设计一体化工作流。用户要求统筹环境设计、建筑、室内、展陈课程作业，整套完成、自动分工、按 Orca 多 Bot 方式协作或跨图模预算汇报联动改稿时启用。内置 grill-me 逐项需求对齐、自动子代理调度、设计深化、独立质检、定向返工、续作和最终交付。单纯咨询不启动制作。
 ---
 
-# 环境设计工作流 4.0
+# 环境设计工作流 0.4.0
 
 先从本技能目录读取 LOCAL.md（已配置时），使用其中的解释器和工作区。未配置时先读 [部署说明](references/portable.md)。不得把技能包本身当作用户项目。
 

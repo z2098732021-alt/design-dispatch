@@ -1,16 +1,16 @@
 {
-  "version": "4.0.0",
+  "version": "0.4.0",
   "edition": "lite",
   "files": {
-    "AGENTS.md": "6c933bf81e507d150ba5c0f1b1bc80551bb3cde6a5dfc88ec9c05aa90be13bd3",
+    "AGENTS.md": "9b3e47e5d36b11c447c7a49589952bebe9ec3d50c984214b796ad5286e491d81",
     "CLAUDE.md": "52bb4393cb7a3586124f6d7639bd2bcfcd9cf654468e7656b006bbdb23117089",
     "GEMINI.md": "52bb4393cb7a3586124f6d7639bd2bcfcd9cf654468e7656b006bbdb23117089",
-    "Guide.html": "e66850682eb89f68d0c3081154da44309cc55a8dd2b19cfc68c79d67a082cf17",
+    "Guide.html": "f9d3fcc0abef3d2801fabee8e41f66da5f1dad9e01718d51fed67e05a30e670f",
     "LICENSE": "47b2b7375318c574ef44d0def1e28d296e8bac5940d24d2694f5d99e7053b780",
     "NOTICE": "75d9edd34e9697689fb730d177bc5683c36ce50916929533ab1ae38b7887494d",
     "README.md": "6bfc5ad868f4cf52a5138dac122d3637dd88794fe0e66ed78e083a039668227d",
-    "THIRD_PARTY.txt": "3419f96d82d687eb5628b5ec82d84386da8105144198b3bbc569ec86f13053ad",
-    "design-dispatch/SKILL.md": "6dcaa9cd46a8e11a8d532acf802bd593ab95f6e60bb59205bfa7317838eef281",
+    "THIRD_PARTY.txt": "81c5c7a0c548d9a6bee3de441f3232249ff4372907f09bb786920ac821754de1",
+    "design-dispatch/SKILL.md": "b4ec239366ce177501fcbd2391e8287150a85a34426f16c9cea9203a6ed3df15",
     "design-dispatch/agents/openai.yaml": "de3891f6b99295c6e9398fd087f18d55f2fc1aa274aed4fb9f1a1d9bce091df6",
     "design-dispatch/assets/audit.json": "a8bf9b3131e6a28a3250de1fdd00722589d09f3e7da7fc16ca322a90465880b1",
     "design-dispatch/assets/issues.csv": "749b2e103d36306f3dd8ea9e4c895c61b785f3e128581f51a865b13e8bdeac2e",
@@ -64,14 +64,14 @@
     "design-dispatch/references/example.md": "7e421876cfecd6433ba68795d8aa874c81724ac1efa21b429db47074c2b2ad4c",
     "design-dispatch/references/forms.md": "f0bbd2b5c50407bfc1a0f11f3cc3ec6d7fa462fce03d9fc570fe58785a4a1c01",
     "design-dispatch/references/integrations.md": "e20f413cfd6c1e15d20880ee934b4bcd500d031fbfbb0e64b11d6ec74ba9446e",
-    "design-dispatch/references/overview.md": "aaaa147b02b23d222fa30bc2edfcb81a0a47efbc94f46e4a6fcb0878a15f829d",
+    "design-dispatch/references/overview.md": "933e1e3241bed6aeafffd779fc8b1dbb89c0b32546dd801d417da332d56ff4cf",
     "design-dispatch/references/pipeline.md": "64e51557fad708175db2f2964abe0527eb73880583462fbb05a3b4587ad04c9f",
     "design-dispatch/references/portable.md": "a14c6ee98a5a6868a7fd5a774a53334e710236ddabd72f7776a053315b129d0d",
     "design-dispatch/references/production.md": "1aa120d0698aeb1aacf40eeea6712861f22c758de09ab3a7c34da9f6f9f127ee",
     "design-dispatch/references/review.md": "1b866c36ee482f8334b393f9f2ec6157bafbf0a9a5d83f3d96d7bb957cdd9bdf",
     "design-dispatch/references/run.md": "c5ec75bf59ee83905a4510cdc003a58d2fff439d51ef9b0ab3af3ed0b142543d",
     "design-dispatch/references/studio.md": "f5650e02dd994efd42990bebd85009eec185fb75a9218e0ac336760011a9eed7",
-    "design-dispatch/references/validation.md": "8d2c5899fa4ecee0eb1ae8b53fd607e4420592e29433a4a4125a80638919607d",
+    "design-dispatch/references/validation.md": "96898e4dd314266a0fcdf0e35d63fde0d1c7bce1635441af9aa63067d7659554",
     "design-dispatch/requirements.txt": "4943c9c242d62290fdd37c80452cfaa5440547df96820dd8ceafdea6ea9c4a09",
     "design-dispatch/scripts/audit.py": "581cdf28eedebe7f95a723e4c6599f1f4ad41b2075e31870a8eeff1244f245ed",
     "design-dispatch/scripts/briefing.py": "fa41f0748fa3d3e1ee2813861a2aa6bad7c05c707087764ce64e6fb5919b376b",
@@ -112,6 +112,6 @@
     "example/zones.dxf": "bc9a5ec02823d67cd8752f69a683aba6070692d2cd83303078ff7a8aea6d4620",
     "example/zones.pdf": "fd92aca0ec2abc26b0890ac1db42a3ad860b94acc4247b9a8070d976ef911ae0",
     "setup.py": "9cb13bd56a5d71197654a6b76dce9370cfef87c3dde46cdddc158b3ee0af91b8",
-    "先读我.txt": "86eea5743c9455eb668fe8a9f293e029eb4660ffd7f43ba4727753fcce4e61b3"
+    "先读我.txt": "5a42fd1551cb876f5c9d37bce17bcafc5651e8df6b2135f0e6a69c9b6eec6cde"
   }
 }
