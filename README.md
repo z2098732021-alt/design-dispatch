@@ -25,11 +25,11 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
 
-## 4.2 项目几何与交换
+## 0.4.2 项目几何与交换
 
 [测量与交换命令](design-dispatch/references/exchange.md) 可以读入 DXF 外壳、柱和入口，从通用设计表建立生产数据，独立复算分区、墙内和扣柱面积。新项目以毫米为单位，楼层和构件具有稳定编号。IFC4 和可编辑 DXF 输出后均重开，对照几何实体、洞口、材料和构件映射。
 
-## 4.1 审阅和协作
+## 0.4.1 审阅和协作
 
 [停点与改稿示例](design-dispatch/references/checkpoints.md) · [自动回归与版本记录](design-dispatch/references/validation.md)
 
