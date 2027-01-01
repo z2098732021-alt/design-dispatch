@@ -25,7 +25,7 @@ An agent workflow for spatial design, versioned drawings, 3D models, estimates a
 
 离线阅读请打开 Guide.html。示例入口为 example/Studio32/release/index.html，保留所在目录结构。
 
-## 4.1 审阅和协作
+## 0.4.1 审阅和协作
 
 [停点与改稿示例](design-dispatch/references/checkpoints.md) · [自动回归与版本记录](design-dispatch/references/validation.md)
 

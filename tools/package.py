@@ -44,7 +44,7 @@ def sha(data: bytes) -> str:
 def version() -> str:
     value = (ROOT / "VERSION").read_text(encoding="utf-8-sig").strip()
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", value):
-        fail("VERSION must be a semantic version such as 4.1.0")
+        fail("VERSION must be a semantic version such as 0.4.1")
     return value
 
 
