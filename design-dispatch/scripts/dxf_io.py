@@ -1,4 +1,4 @@
-"""Editable millimetre DXF exchange for Design Dispatch 4.2.
+"""Editable millimetre DXF exchange for Design Dispatch 0.4.2.
 
 The drawing geometry is authoritative. XDATA carries stable IDs and dimensions
 that 2D entities cannot express; wall/column material is also encoded by layer.

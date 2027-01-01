@@ -6,7 +6,7 @@
 </style>
 <main><nav><details open><summary>目录 · 30 章</summary><strong>项目实务</strong><a href="#c01"><small>01</small>安装与开工</a><a href="#c02"><small>02</small>需求对齐</a><a href="#c03"><small>03</small>八岗分工</a><a href="#c04"><small>04</small>生产与交接</a><a href="#c05"><small>05</small>专业验收</a><a href="#c06"><small>06</small>完整示例</a><a href="#c07"><small>07</small>调度命令</a><a href="#c08"><small>08</small>验证记录</a><strong>内部约定</strong><a href="#c09"><small>09</small>技能指令</a><a href="#c10"><small>10</small>设计流程</a><a href="#c11"><small>11</small>变更记录</a><a href="#c12"><small>12</small>项目底表</a><strong>动画专项</strong><a href="#c13"><small>13</small>三维汇报</a><a href="#c14"><small>14</small>分镜设计</a><a href="#c15"><small>15</small>相机制作</a><a href="#c16"><small>16</small>放映交付</a><a href="#c17"><small>17</small>媒体工具</a><strong>环境配置</strong><a href="#c18"><small>18</small>工具接入</a><a href="#c19"><small>19</small>迁移说明</a><strong>生产模块</strong><a href="#c20"><small>20</small>联动生产</a><a href="#c21"><small>21</small>同类项目</a><a href="#c22"><small>22</small>建筑分析</a><a href="#c23"><small>23</small>室内比选</a><a href="#c24"><small>24</small>制图与建模</a><a href="#c25"><small>25</small>材料与计价</a><a href="#c26"><small>26</small>汇报与复验</a><a href="#c27"><small>27</small>审阅与改稿</a><a href="#c28"><small>28</small>项目几何与交换</a><a href="#c29"><small>29</small>从底图规划</a><a href="#c30"><small>30</small>方案比较与匿名评阅</a></details></nav><article><header>
 <svg viewBox="0 0 400 360" fill="none" stroke="#a8d7c8" stroke-width="1.2"><defs><g id="level"><path d="M30 124L218 36L373 106L183 198Z M30 124v7l153 74 190-92v-7M183 198v7M77 102l153 74M124 80l153 74M171 58l153 74M81 149l189-89M131 173l190-90"/><path d="M77 102v46l51 25v-46M128 127l94-44v46l-94 44M222 83l51 25v46M273 108l48-25v46l-48 25M183 198v46M30 124v46M373 106v46"/></g></defs><use href="#level" y="117"/><use href="#level" y="35"/><path stroke-dasharray="4 5" d="M30 6v345M183 74v285M373 0v328M218 4v228"/></svg>
-<div><span>DESIGN DISPATCH　/　4.4.0</span><b>环境设计工作流</b><p>开包配置 · 从任务书到交付<br>建筑 · 室内 · 展陈 · 景观</p><footer>需求对齐 → 方案推敲 → 图模协同 → 汇报与复验</footer></div></header><section id="c01"><em>CHAPTER &nbsp; 01 &nbsp; / &nbsp; 安装与开工</em><h1>把整个文件夹交给 Agent</h1>
+<div><span>DESIGN DISPATCH　/　0.4.4</span><b>环境设计工作流</b><p>开包配置 · 从任务书到交付<br>建筑 · 室内 · 展陈 · 景观</p><footer>需求对齐 → 方案推敲 → 图模协同 → 汇报与复验</footer></div></header><section id="c01"><em>CHAPTER &nbsp; 01 &nbsp; / &nbsp; 安装与开工</em><h1>把整个文件夹交给 Agent</h1>
 <p>在能运行命令的本地 Agent 中打开解压后的目录，发送下面这句话。Windows x64 版可离线安装，Lite 版需 Python 3.11+ 与首次联网。</p>
 <blockquote>
 <p>请按根目录 AGENTS.md 自动配置本工作流，选择当前宿主，完成安装和端到端样例自检。保留我的全局设置，报告可用能力与尚缺的工具。</p>
@@ -77,7 +77,7 @@
 <li><a href="https://www.ukbimframework.org/wp-content/uploads/2020/09/Guidance-Part-C_Facilitating-the-common-data-environment-workflow-and-technical-solutions_Edition-1.pdf">UK BIM Framework · Guidance Part C, Edition 1</a> · 印刷页 11–12、21。借鉴信息状态、元数据和允许用途的做法。修订号、任务状态和文件摘要是本工作流的实现选择。</li>
 <li>项目内依据包括 Orca 八岗位与预设依赖、已有环境设计专业检查表、连续三维汇报工具、grill-me 逐项访谈方法。沿用用户指定的 OfficeCLI 制作约定。外部指南不替代中国当地规范、课程任务书或正式专业审查。</li>
 </ul>
-<p>4.0 新增<a href="#c20">批量派单与联动生产</a>，可直接运行办公概念方案样例。详见<a href="#c21">同类项目与集成选择</a>。</p></section><section id="c02"><em>CHAPTER &nbsp; 02 &nbsp; / &nbsp; 需求对齐</em><h1>需求对齐 · grill-me</h1>
+<p>0.4.0 新增<a href="#c20">批量派单与联动生产</a>，可直接运行办公概念方案样例。详见<a href="#c21">同类项目与集成选择</a>。</p></section><section id="c02"><em>CHAPTER &nbsp; 02 &nbsp; / &nbsp; 需求对齐</em><h1>需求对齐 · grill-me</h1>
 <p>总控独自负责访谈，其他岗位只报告事实、冲突、推荐及其后果。先按<a href="#c27">审阅约定</a>判断答复是否改变行动。只处理设计方向、硬约束、交付范围、授权、重大返工风险和约定审阅。检查表仅供内部查漏，不能逐题询问。对话以用户最新明确决定为准。</p>
 <h2>每轮怎么做</h2>
 <ol>
@@ -473,14 +473,14 @@ Invoke-DesignStep 'audit.py' @('--doctor')
 <li>内置面积算法支持直线组成的单环平面多边形。孔洞、复杂曲线、跨层关系及精细拓扑另行核对。PDF 检查覆盖页数、图幅与缩略图，不代替实寸审阅。</li>
 <li>环境报告的命令路径与模块仅代表检测结果。原生子代理、专业软件、MCP、商业授权、现场放映与正式提交由宿主在实际任务中验证。测试不会发消息、上传项目或调用收费模型。</li>
 </ul>
-<h2>4.1 审阅与协作</h2>
+<h2>0.4.1 审阅与协作</h2>
 <ul>
 <li>新建测试覆盖默认提案、明确同意、无追问小改、按等待策略派单与受控试做。合成输入和固定答复验证调度逻辑，未测真人对话。</li>
 <li>改稿测试覆盖同一冲突的三次报告、已退回修订、预览变更、禁止越级生产、仅更新关联分支及打包复验。人工依据的准确性仍需总控核实。</li>
 <li>迁入测试复制整个项目，移除一项证据，验证任务定向退回和原运行状态失效。此项模拟路径变化，未替代第二台实体设备的操作。</li>
-<li>源码仓库 tools/test_release_baseline.py 锁定 4.0 已发布样例输入，重新计算面积、门洞和示例费用。CI 在 Windows 与 Linux 运行，不启动商业软件。</li>
+<li>源码仓库 tools/test_release_baseline.py 锁定 0.4.0 已发布样例输入，重新计算面积、门洞和示例费用。CI 在 Windows 与 Linux 运行，不启动商业软件。</li>
 </ul>
-<h2>4.0 新增验收</h2>
+<h2>0.4.0 新增验收</h2>
 <ul>
 <li>安装还会产生两轮临时设计。R1 的会谈区可达率 50%，必须为 review，禁止打包。R2 改墙后复算面积、家具、墙面与价格，读回 ZIP 中每个文件的摘要。随后损坏 CSV，验证能拦截并定向再生产。更换源输入不得沿用修复模式。另测八类坏输入、旧修订、未答问题、未满足的量化要求。</li>
 <li>开发机以合成房间真实运行 AutoCAD 2026、SketchUp 2027 API、Blender 5.3.1 和 OfficeCLI。R2 重读 DWG 分区 13.6 与 18.4 ㎡，SKP 94 组逐组复核，家具场景有 119 个对象。安装自检不启动这些软件。</li>
@@ -1296,7 +1296,7 @@ dispatch.py verify R1
 </tr>
 </tbody>
 </table></div>
-<p>联动流程沿用 4.0 Studio32 固定输入以保持回归可比。需要新的求解逻辑时明确调用 fit 或 plan。新版分区结果附 layout_solution，出图模块据此重新检查并使用同一布置。面积表中的闭合轴线面积与实际扣柱净面积分别读取 studio/quantities.csv 和 exchange/areas.json。</p></section><section id="c30"><em>CHAPTER &nbsp; 30 &nbsp; / &nbsp; 方案比较与匿名评阅</em><h1>方案比较与匿名评阅</h1>
+<p>联动流程沿用 0.4.0 Studio32 固定输入以保持回归可比。需要新的求解逻辑时明确调用 fit 或 plan。新版分区结果附 layout_solution，出图模块据此重新检查并使用同一布置。面积表中的闭合轴线面积与实际扣柱净面积分别读取 studio/quantities.csv 和 exchange/areas.json。</p></section><section id="c30"><em>CHAPTER &nbsp; 30 &nbsp; / &nbsp; 方案比较与匿名评阅</em><h1>方案比较与匿名评阅</h1>
 <p>先按<a href="#c29">空间规划</a>得到同一底图下至少两个不同分区的候选。以下命令在技能目录执行，替换为当前环境解释器。每次使用全新目录。</p>
 <pre><code class="language-text">python scripts/planning.py plan assets/office-shell.json Study --count 3 --seconds 30
 python scripts/concepts.py Study Review --blind 43
