@@ -26,6 +26,10 @@ jobs:
         run: python -B -X utf8 setup.py check
       - name: Unit tests
         run: python -B -X utf8 -m unittest discover -s design-dispatch/tests -p 'test_*.py'
+      - name: Lite virtual environment link policy
+        run: python -B -X utf8 tools/test_venv_links.py
+      - name: Project comparison
+        run: python -B -X utf8 tools/test_compare_project.py
       - name: Studio32 revision pipeline
         run: python -B -X utf8 design-dispatch/tests/test_pipeline.py
       - name: Published Studio32 baseline

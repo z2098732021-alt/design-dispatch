@@ -5,6 +5,15 @@ from xml.etree import ElementTree as ET
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'modules/studio'))
 from geo import validate,need,Polygon
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def linked_file(base, ref, boundary, message):
+    target=(base/ref).resolve()
+    scope=boundary.resolve()
+    need(target.is_relative_to(scope) and target.is_file(),message)
+    return target
+def checked_subdir(root, name):
+    folder=root/name
+    need(folder.resolve().is_relative_to(root.resolve()),"outside project "+name)
+    return folder
 def sha(p):
     with p.open('rb') as stream:return hashlib.file_digest(stream,"sha256").hexdigest()
 def dxf(path):
@@ -35,17 +44,18 @@ def obj(path):
                 k=name[6:];floors[k]=floors.get(k,0)+Polygon([p[:2] for p in pts]).area/1e6
     return floors,verts
 def verify(root,candidate=False):
+    root=Path(root).resolve(strict=True)
     doc=read(root/"input.json");areas,cuts=validate(doc);issues=[];notes=[]
     for name in (() if candidate else ("architecture","interiors","authoring","studio")):
-        f=root/name;report=read(f/"report.json")
+        f=checked_subdir(root,name);report=read(f/"report.json")
         need(report['revision']==doc['revision'],name+' revision mismatch')
         need(report['status'] in ("ok","review","blocked"),name+" status")
         need(report['status']!="blocked",name+" blocked "+str(report['issues'])[:420])
         notes.extend({name:q} for q in report["issues"] if isinstance(q,dict) and q.get("severity")=="info")
         if report['status']=="review":issues.append({name:report["issues"]})
         for item in report["artifacts"]:
-            x=(f/item).resolve()
-            need(x.is_relative_to(f) and x.is_file() and x.stat().st_size>0,"missing "+item)
+            x=linked_file(f,item,f,"missing "+item)
+            need(x.stat().st_size>0,"missing "+item)
     if (root/"exchange").is_dir():
         from exchange import verify_directory
         from spatial import normalize
@@ -123,7 +133,7 @@ def verify(root,candidate=False):
         need(best["metrics"]["placed_seats"]==sum(x["seats"] for x in doc["spaces"]),"seat count")
     rel=root/"release";board=(rel/"index.html").read_text(encoding="utf8")
     for ref in re.findall(r'(?:src|href)="([^"]+)"',board):
-        x=(rel/ref).resolve();need(x.is_relative_to(root) and x.is_file(),'missing linked file '+ref)
+        linked_file(rel,ref,root,'missing linked file '+ref)
     if (rel/"studio.blend").exists():
         b=read(rel/"blender-readback.json")
         need(b['revision']==doc['revision'] and b['fixtures']==sorted(f['id'] for f in best['fixtures']),"Blender fixtures")

@@ -1,11 +1,12 @@
 """Freshly reopened ZIPs and receipt changes, including recalculated internal hashes."""
 
 from pathlib import Path
-import hashlib, json, subprocess, sys, tempfile, unittest, warnings, zipfile
+import hashlib, json, re, subprocess, sys, tempfile, unittest, warnings, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from handoff import check
+from preview_check import verify_preview
 from planning import plan
 from spatial import load, save
 
@@ -53,6 +54,7 @@ class Handoff(unittest.TestCase):
         cls.second = cls.base / "R2.zip"
         run("pack", cls.base / "R1", cls.first)
         run("pack", cls.base / "R2", cls.second)
+        cls.run_dispatch = staticmethod(run)
         with zipfile.ZipFile(cls.second) as z:
             cls.files = {n: z.read(n) for n in z.namelist()}
 
@@ -60,9 +62,9 @@ class Handoff(unittest.TestCase):
     def tearDownClass(cls):
         cls.work.cleanup()
 
-    def edit(self, key, fn=None, *, refresh=False):
+    def edit(self, key, fn=None, *, refresh=False, files=None):
         path = self.base / (self._testMethodName + ".zip")
-        entries = dict(self.files)
+        entries = dict(self.files if files is None else files)
         if fn is None:
             entries.pop(key)
         else:
@@ -134,6 +136,60 @@ class Handoff(unittest.TestCase):
             )
         with self.assertRaisesRegex(ValueError, "Rebuilt geometry"):
             check(self.edit("authoring/model.mtl", lambda b: b + b"bad", refresh=True))
+
+    def test_rehashed_previews(self):
+        key = "interiors/variant-1.svg"
+        svg = self.files[key]
+        mutations = [
+            ("room MEET X", (self.base / "R1" / key).read_bytes()),
+            ("empty SVG", b'<svg xmlns="http://www.w3.org/2000/svg"><g/><g/></svg>'),
+            ("fixture", re.sub(rb"<g>.*?</g>", b"", svg, count=1)),
+            ("visibility", svg.replace(b"<g>", b'<g display="none">', 1)),
+            ("stylesheet", svg.replace(b".desk{", b".desk{visibility:hidden;", 1)),
+        ]
+        for reason, changed in mutations:
+            with self.subTest(reason=reason):
+                self.assertNotEqual(changed, svg)
+                with self.assertRaisesRegex(ValueError, "variant-1.svg.*" + reason):
+                    check(self.edit(key, lambda _: changed, refresh=True))
+
+    def test_swapped_unselected_candidate_even_with_correct_title(self):
+        first, second = self.base / "studio-1", self.base / "studio-2"
+        self.run_dispatch("build", ROOT / "assets/studio32.json", first)
+        self.run_dispatch("build", first / "input.json", second,
+                          "--previous", first, "--move", "P", "400")
+        archive = self.base / "studio.zip"
+        self.run_dispatch("pack", second, archive)
+        self.assertEqual(check(archive)["status"], "verified")
+        with zipfile.ZipFile(archive) as z:
+            files = {n: z.read(n) for n in z.namelist()}
+        key = "interiors/variant-1.svg"
+        wrong = files["interiors/variant-2.svg"]
+        a, b = json.loads(files["interiors/layouts.json"])["variants"]
+        for reason, changed in [
+            ("wrong candidate", wrong),
+            ("fixture", wrong.replace(b["id"].encode(), a["id"].encode())),
+        ]:
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                check(self.edit(key, lambda _: changed, refresh=True, files=files))
+
+    def test_independent_drawing_elements(self):
+        doc = json.loads(self.files["input.json"])
+        variant = json.loads(self.files["interiors/layouts.json"])["variants"][0]
+        svg = self.files["interiors/variant-1.svg"]
+        path = self.base / "changed.svg"
+        for reason, prefix in [
+            ("column C1 X", b'<polygon points="'),
+            ("door .* X", b'<rect class="door" x="'),
+            ("route .* X", b'<polyline points="'),
+            ("fixture .* X", b'<rect class="desk" x="'),
+        ]:
+            with self.subTest(reason=reason):
+                before, marker, rest = svg.partition(prefix)
+                self.assertTrue(marker)
+                path.write_bytes(before + marker + re.sub(rb"^\d+", b"1", rest))
+                with self.assertRaisesRegex(ValueError, reason):
+                    verify_preview(path, doc, variant)
 
 
 if __name__ == "__main__":

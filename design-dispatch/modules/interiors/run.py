@@ -242,6 +242,9 @@ def evaluate(data, label, choices):
                        "requested_seats":sum(s["requested_seats"] for s in space_results),"error_count":errors,"review_count":reviews}}
 
 
+PREVIEW_CSS = 'text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#243344}.room{fill:#f6f2e9;stroke:#344657;stroke-width:28}.desk{fill:#c5a77f;stroke:#806b55;stroke-width:14}.chair{fill:#8da9b4;stroke:#456071;stroke-width:12}.door{fill:#4faf84;fill-opacity:.26;stroke:#298461;stroke-width:12;stroke-dasharray:65 35}.label{font-size:165px;font-weight:bold}.item{font-size:110px}.small{font-size:100px}'
+
+
 def svg(data, variant):
     all_points=[p for s in data["spaces"] for p in s["polygon"]]
     x0,y0,x1,y1=bounds(all_points)
@@ -250,7 +253,7 @@ def svg(data, variant):
     def xx(x): return x-x0+pad
     def yy(y): return y1-y+pad
     lines=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" role="img" aria-label="{html.escape(variant["id"])} 平面布置图">',
-           '<style>text{font-family:Arial,"Microsoft YaHei",sans-serif;fill:#243344}.room{fill:#f6f2e9;stroke:#344657;stroke-width:28}.desk{fill:#c5a77f;stroke:#806b55;stroke-width:14}.chair{fill:#8da9b4;stroke:#456071;stroke-width:12}.door{fill:#4faf84;fill-opacity:.26;stroke:#298461;stroke-width:12;stroke-dasharray:65 35}.label{font-size:165px;font-weight:bold}.item{font-size:110px}.small{font-size:100px}</style>']
+           f'<style>{PREVIEW_CSS}</style>']
     survey=data.get("survey_faces")
     if survey:
         sx,sy,ex,ey=bounds(survey["shell"])

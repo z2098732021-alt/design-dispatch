@@ -14,6 +14,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "design-dispatch/scripts"))
+from preview_check import verify_preview
+
 SCRIPT = ROOT / "design-dispatch/scripts/dispatch.py"
 SOURCE = ROOT / "design-dispatch/assets/studio32.json"
 R2_SOURCE = ROOT / "example/Studio32/input.json"
@@ -47,6 +50,10 @@ def check_metrics(actual: dict, areas: dict, estimate: float) -> None:
 def main() -> None:
     assert digest(SOURCE) == PUBLISHED_INPUT_SHA256, "Published R1 input changed"
     assert digest(R2_SOURCE) == PUBLISHED_R2_SHA256, "Published R2 input changed"
+    legacy = R2_SOURCE.parent / "interiors"
+    layouts = json.loads((legacy / "layouts.json").read_bytes())
+    for index, variant in enumerate(layouts["variants"], 1):
+        verify_preview(legacy / f"variant-{index}.svg", json.loads(R2_SOURCE.read_bytes()), variant)
     with tempfile.TemporaryDirectory(prefix="studio32-published-") as tmp:
         base = Path(tmp)
         r1, r2 = base / "R1", base / "R2"

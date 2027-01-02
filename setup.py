@@ -8,10 +8,21 @@ def need(ok,reason):
     if not ok:raise SystemExit(reason)
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
-def files(root):
+def standard_venv_link(root,f,platform_name=None):
+    if platform_name is None:platform_name=os.name
+    lib=root/"lib"
+    return (platform_name!="nt" and f==root/"lib64" and os.readlink(f)=="lib" and
+            lib.is_dir() and not lib.is_symlink() and not getattr(lib,"is_junction",lambda:False)())
+def files(root,allow_venv_lib64=False):
+    need(not root.is_symlink() and not getattr(root,"is_junction",lambda:False)(),
+         "Unexpected root "+str(root))
     paths={}
     for f in sorted(root.rglob("*")):
-        need(not f.is_symlink() and not getattr(f,"is_junction",lambda:False)(),"Unexpected link "+str(f))
+        if f.is_symlink():
+            # POSIX venv --copies may create lib64 -> lib.
+            need(allow_venv_lib64 and standard_venv_link(root,f),"Unexpected link "+str(f))
+            continue
+        need(not getattr(f,"is_junction",lambda:False)(),"Unexpected link "+str(f))
         if f.is_file() and "__pycache__" not in f.parts:paths[f.relative_to(root).as_posix()]=sha(f)
     return paths
 def verify():
@@ -93,7 +104,7 @@ def main():
     if env.exists():
         need((env/"receipt.json").is_file(),"Unmanaged environment. Choose another workspace.")
         receipt=json.loads((env/"receipt.json").read_text(encoding="utf8"))
-        need(receipt["release"]==stamp and receipt["runtime"]==files(env/("runtime" if win else "venv")),"Environment changed. Keep it and use a new workspace.")
+        need(receipt["release"]==stamp and receipt["runtime"]==files(env/("runtime" if win else "venv"),allow_venv_lib64=not win),"Environment changed. Keep it and use a new workspace.")
     print(json.dumps(dict(agent=agent,target=str(target),workspace=str(root),network="offline" if win or env.exists() else "isolated pip",reuse=target.exists()),ensure_ascii=False),flush=True)
     if a.command=="plan":return
     if not win and not env.exists():need(a.online,"Lite first use requires --online and Python with venv + pip")
@@ -116,7 +127,7 @@ def main():
                 run(py,"-I","-m","pip","--isolated","--no-input","--disable-pip-version-check","install","--only-binary=:all:","--no-compile","--no-cache-dir","--index-url","https://pypi.org/simple","-r",HERE/NAME/"requirements.txt")
             py=new/exe.relative_to(env)
             run(py,"-B","-X","utf8","-c","import numpy, jsonschema, pypdfium2, shapely, ezdxf, ifcopenshell; from ortools.sat.python import cp_model")
-            (new/"receipt.json").write_text(json.dumps(dict(release=stamp,runtime=files(new/("runtime" if win else "venv")))),encoding="utf8")
+            (new/"receipt.json").write_text(json.dumps(dict(release=stamp,runtime=files(new/("runtime" if win else "venv"),allow_venv_lib64=not win))),encoding="utf8")
             new.rename(env)
     def call(*args):return run(exe,"-B","-X","utf8",*args)
     print("Running workflow tests and sample ...",flush=True)

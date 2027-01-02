@@ -3,12 +3,12 @@
 from __future__ import annotations
 from pathlib import Path
 import argparse, csv, hashlib, json, re, stat, tempfile, zipfile
-from xml.etree import ElementTree as ET
 import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from delivery import digest, required_files
+from preview_check import verify_preview
 from spatial import load, require
 from verify_scene import verify
 
@@ -182,15 +182,15 @@ def verify_documents(root, proof):
     selected = next(v for v in layout["variants"] if v["id"] == core["layout"])
     require(selected["status"] == "ok", "Layout is not cleared")
     expected = {
-        f"interiors/variant-{i + 1}.svg" for i in range(len(layout["variants"]))
+        f"interiors/variant-{i}.svg": variant
+        for i, variant in enumerate(layout["variants"], 1)
     }
     require(
-        expected == {n for n in proof["files"] if n.endswith(".svg")},
+        expected.keys() == {n for n in proof["files"] if n.endswith(".svg")},
         "Layout views missing",
     )
-    for name in expected:
-        svg = ET.parse(root / name).getroot()
-        require(svg.tag.endswith("}svg") and len(svg) > 1, "Invalid layout SVG")
+    for name, variant in expected.items():
+        verify_preview(root / name, doc, variant)
     rooms = load(root / "studio/materials.json")["rooms"]
     with (root / "studio/schedule.csv").open(encoding="utf-8-sig", newline="") as f:
         rows = list(csv.reader(f))[1:]
